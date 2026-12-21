@@ -2,10 +2,11 @@ require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
-const mongoose = require("mongoose");
 
+const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const studentRoutes = require("./routes/studentRoutes");
+const errorHandler = require("./middlewares/errorHandler");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -17,54 +18,50 @@ app.use(express.json());
 // Health check endpoint
 app.get("/api/health", (_req, res) => {
   return res.status(200).json({
-    status: "OK",
+    success: true,
     message: "CampusConnect API is running",
+    data: { status: "OK" },
   });
 });
 
-// API routes
+// Modular API routes
 app.use("/api/auth", authRoutes);
 app.use("/api/students", studentRoutes);
 
-// 404 route handler
+// 404 route handler for unknown endpoints
 app.use((_req, res) => {
-  return res.status(404).json({ message: "Route not found" });
+  return res.status(404).json({
+    success: false,
+    message: "Route not found",
+  });
 });
 
 // Centralized error-handling middleware
-app.use((err, _req, res, _next) => {
-  console.error("Unhandled server error:", err);
+app.use(errorHandler);
 
-  if (err instanceof SyntaxError && err.status === 400 && "body" in err) {
-    return res.status(400).json({ message: "Invalid JSON payload" });
+// Connect to MongoDB Atlas FIRST, then start the HTTP server
+const startServer = async () => {
+  try {
+    await connectDB();
+
+    const server = app.listen(PORT, () => {
+      console.log(`CampusConnect server running on port ${PORT}`);
+    });
+
+    // Handle server startup errors (such as port already in use)
+    server.on("error", (error) => {
+      console.error("Server startup error:", error.message);
+      process.exit(1);
+    });
+  } catch (error) {
+    console.error("MongoDB connection error:", error.message);
+    process.exit(1);
   }
+};
 
-  const statusCode = err.statusCode || err.status || 500;
-  return res.status(statusCode).json({
-    message: err.message || "Internal Server Error",
-  });
-});
-
-// Connect to MongoDB Atlas and start HTTP server when executed directly
+// Only connect and listen when run directly (keeps tests able to import app cleanly)
 if (require.main === module) {
-  const mongoUrl = process.env.MONGODB_URL;
-
-  if (!mongoUrl) {
-    console.warn("MONGODB_URL is not set in environment variables.");
-  } else {
-    mongoose
-      .connect(mongoUrl)
-      .then(() => {
-        console.log("Connected to MongoDB Atlas");
-      })
-      .catch((error) => {
-        console.error("MongoDB connection error:", error.message);
-      });
-  }
-
-  app.listen(PORT, () => {
-    console.log(`CampusConnect server running on port ${PORT}`);
-  });
+  startServer();
 }
 
 module.exports = app;

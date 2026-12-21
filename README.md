@@ -1,162 +1,122 @@
 # CampusConnect – Student Management and Authentication System
 
-A Node.js, Express.js, and MongoDB Atlas backend API for student authentication, self-service profile management, and admin student record management.
+An advanced, syllabus-aligned Node.js, Express.js, and MongoDB Atlas backend for student authentication, self-service profile management, and role-based administrator record management.
 
-## Tech Stack
+## Objectives
+
+- Secure student registration and login using `bcryptjs` and JWT.
+- Protect routes using reusable authentication and role-based authorization middleware.
+- Provide complete MongoDB CRUD operations with validation, filtering, sorting, and pagination.
+- Maintain consistent JSON response formatting and centralized error handling.
+- Keep the entire codebase strictly within the Backend Development Fundamentals syllabus.
+
+## Technology Stack
 
 - **Runtime:** Node.js (CommonJS)
 - **Framework:** Express.js
-- **Database:** MongoDB Atlas with Mongoose (`campus_connect_db`)
-- **Authentication & Security:** `bcryptjs`, `jsonwebtoken`, `cors`, `dotenv`
+- **Database:** MongoDB Atlas with Mongoose
+- **Security & Auth:** `bcryptjs`, `jsonwebtoken`, `dotenv`, `cors`
+- **Development & Testing:** `npm`, `nodemon`, Postman
 
-## Project Structure
+## Folder Structure
 
 ```text
-├── server.js
-├── package.json
-├── .env
-├── .env.example
-├── README.md
+├── server.js                              # Express app setup, route mounting, connect-before-listen startup
+├── package.json                           # Dependencies and npm scripts
+├── .env                                   # Local secrets (ignored by git — never commit)
+├── .env.example                           # Environment variable template
+├── .gitignore
+├── config/
+│   └── db.js                              # MongoDB Atlas connection helper
 ├── models/
-│   └── Student.js
+│   └── Student.js                         # Mongoose Student schema & model
+├── utils/
+│   └── validators.js                      # Shared pure-JavaScript validation helpers
 ├── middlewares/
-│   ├── authenticateToken.js
-│   └── authorizeAdmin.js
+│   ├── authenticateToken.js               # Strict Bearer JWT verification
+│   ├── authorizeAdmin.js                  # Admin RBAC check
+│   └── errorHandler.js                    # Centralized error handler
 ├── controllers/
-│   ├── authController.js
-│   └── studentController.js
-└── routes/
-    ├── authRoutes.js
-    └── studentRoutes.js
+│   ├── authController.js                  # Public registration & login
+│   └── studentController.js               # Profile & admin CRUD with pagination/filtering/sorting
+├── routes/
+│   ├── authRoutes.js                      # /api/auth endpoints
+│   └── studentRoutes.js                   # /api/students endpoints
+├── scripts/
+│   └── createAdmin.js                     # One-time secure admin creation script
+├── postman/
+│   └── CampusConnect.postman_collection.json
+├── README.md
+├── API_DOCUMENTATION.md
+├── DATABASE_DOCUMENTATION.md
+├── EVALUATION_GUIDE.md
+└── SYLLABUS_COMPLIANCE.md
 ```
 
-## Setup Instructions
+## Installation & Environment Setup
 
 1. **Install dependencies:**
    ```bash
    npm install
    ```
 
-2. **Configure environment variables:**
-   Copy `.env.example` to `.env` (already initialized in this workspace) and replace `<username>:<password>` in `MONGODB_URL` with your MongoDB Atlas credentials.
+2. **Create `.env` from `.env.example`:**
+   ```powershell
+   Copy-Item .env.example .env
+   ```
 
-   | Variable     | Description                              | Example / Default                                                                 |
-   | ------------ | ---------------------------------------- | --------------------------------------------------------------------------------- |
-   | `PORT`       | HTTP server port                         | `3000`                                                                            |
-   | `MONGODB_URL`| MongoDB Atlas connection URI             | `mongodb+srv://<username>:<password>@cluster.mongodb.net/campus_connect_db`       |
-   | `JWT_SECRET` | Secret key used to sign/verify JWTs      | `campusconnect_super_secret_jwt_key_2026`                                         |
+3. **Configure `.env`:**
+   ```env
+   PORT=3000
+   MONGODB_URL=mongodb+srv://<username>:<password>@cluster.mongodb.net/campus_connect_db
+   JWT_SECRET=replace_with_a_secure_random_secret
+   JWT_EXPIRES_IN=1d
+   ```
+   - Use a **single slash** before the database name (`campus_connect_db`).
+   - **Never commit `.env`.** It is excluded by `.gitignore`.
 
-3. **Start the server:**
-   - Development (with auto-reload):
-     ```bash
-     npm run dev
-     ```
-   - Production:
-     ```bash
-     npm start
-     ```
+## Creating the First Admin Account
 
-## API Endpoints
+Public registration (`POST /api/auth/register`) always assigns `role = "student"`. Create an admin account securely using:
 
-### 1. Health Check
-- **GET** `/api/health` (Public)
-  - **200 OK:**
-    ```json
-    {
-      "status": "OK",
-      "message": "CampusConnect API is running"
-    }
-    ```
+**PowerShell:**
+```powershell
+$env:ADMIN_NAME="Admin User"
+$env:ADMIN_EMAIL="admin@campus.edu"
+$env:ADMIN_PASSWORD="StrongPassword123!"
+$env:ADMIN_STUDENT_ID="ADMIN001"
+npm run create-admin
+```
 
-### 2. Register Student
-- **POST** `/api/auth/register` (Public)
-  - **Body:**
-    ```json
-    {
-      "name": "Aarav Sharma",
-      "email": "aarav.sharma@campus.edu",
-      "password": "Password123!",
-      "studentId": "CC2026001",
-      "department": "Computer Science",
-      "year": 2,
-      "phone": "9876543210"
-    }
-    ```
-  - **201 Created:** Returns created student object without `password`.
-  - **400 Bad Request:** Missing required fields or duplicate `email`/`studentId`.
+The script validates all fields, checks for duplicates, hashes the password with `bcryptjs`, saves the admin with `role: "admin"`, and disconnects cleanly.
 
-### 3. Login
-- **POST** `/api/auth/login` (Public)
-  - **Body:**
-    ```json
-    {
-      "email": "aarav.sharma@campus.edu",
-      "password": "Password123!"
-    }
-    ```
-  - **200 OK:**
-    ```json
-    {
-      "token": "<jwt_token>"
-    }
-    ```
-  - **400 Bad Request:** `{ "message": "Invalid credentials" }`
+## Server Startup
 
-### 4. Get Own Profile
-- **GET** `/api/students/profile` (Protected — `Authorization: Bearer <token>`)
-  - **200 OK:** Returns the logged-in student's profile (without `password`).
-  - **401 / 403:** Missing or invalid token.
-  - **404 Not Found:** Student record not found.
+The server connects to MongoDB Atlas **before** calling `app.listen(PORT)`. If connection fails or `MONGODB_URL` is missing, it logs the error and exits without starting HTTP listeners.
 
-### 5. Update Own Profile
-- **PUT** `/api/students/profile` (Protected — `Authorization: Bearer <token>`)
-  - Updates only `name`, `department`, `year`, and `phone` (`role`, `email`, `studentId`, and `password` are ignored).
-  - **Body:**
-    ```json
-    {
-      "name": "Aarav K. Sharma",
-      "department": "Computer Science",
-      "year": 3,
-      "phone": "9988776655"
-    }
-    ```
-  - **200 OK:** Returns updated profile (without `password`).
+- Development: `npm run dev`
+- Production: `npm start`
 
-### 6. Get All Students (Admin)
-- **GET** `/api/students` (Protected — Admin only)
-  - Optional query filters: `?department=Computer%20Science` (case-insensitive) and `?year=2`.
-  - **200 OK:** Returns array of student objects (without `password`).
+*(Press `Ctrl+C` and restart after editing `.env` because `nodemon` does not watch `.env`.)*
 
-### 7. Get Student by ID (Admin)
-- **GET** `/api/students/:id` (Protected — Admin only)
-  - **200 OK:** Returns matching student object.
-  - **400 Bad Request:** Invalid MongoDB ObjectId.
-  - **404 Not Found:** Student not found.
+## API Overview
 
-### 8. Update Student by ID (Admin)
-- **PUT** `/api/students/:id` (Protected — Admin only)
-  - Allows updating `name`, `email`, `studentId`, `department`, `year`, `phone`, `role`, and `password` (re-hashed if provided).
-  - **Body:**
-    ```json
-    {
-      "name": "Aarav Sharma",
-      "email": "aarav.sharma@campus.edu",
-      "studentId": "CC2026001",
-      "department": "Data Science",
-      "year": 3,
-      "phone": "9876543210",
-      "role": "student"
-    }
-    ```
-  - **200 OK:** Returns updated student object (without `password`).
-  - **400 / 404:** Invalid ID, duplicate email/studentId, or student not found.
+| Method | Endpoint | Access | Purpose |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/health` | Public | Server health check |
+| `POST` | `/api/auth/register` | Public | Register a single student (forces `role: "student"`) |
+| `POST` | `/api/auth/login` | Public | Authenticate user and return signed JWT |
+| `GET` | `/api/students/profile` | Student / Admin | Retrieve own profile |
+| `PUT` | `/api/students/profile` | Student / Admin | Update own `name`, `department`, `year`, `phone` only |
+| `GET` | `/api/students` | Admin only | List students with filtering, sorting & pagination |
+| `GET` | `/api/students/:id` | Admin only | Retrieve student by MongoDB `_id` |
+| `PUT` | `/api/students/:id` | Admin only | Update student record (protects last admin from demotion) |
+| `DELETE` | `/api/students/:id` | Admin only | Delete student record (protects last admin from deletion) |
 
-### 9. Delete Student by ID (Admin)
-- **DELETE** `/api/students/:id` (Protected — Admin only)
-  - **200 OK:**
-    ```json
-    {
-      "message": "Student record deleted successfully"
-    }
-    ```
-  - **400 / 404:** Invalid ID or student not found.
+## Documentation & Testing Files
+
+- **Full API reference & 26-case test table:** [API_DOCUMENTATION.md](API_DOCUMENTATION.md)
+- **Database schema & CRUD details:** [DATABASE_DOCUMENTATION.md](DATABASE_DOCUMENTATION.md)
+- **Viva & practical evaluation Q&A:** [EVALUATION_GUIDE.md](EVALUATION_GUIDE.md)
+- **Syllabus audit:** [SYLLABUS_COMPLIANCE.md](SYLLABUS_COMPLIANCE.md)
+- **Importable Postman collection:** [postman/CampusConnect.postman_collection.json](postman/CampusConnect.postman_collection.json)

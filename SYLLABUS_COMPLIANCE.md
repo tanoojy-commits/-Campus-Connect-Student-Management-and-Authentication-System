@@ -1,78 +1,56 @@
-# Syllabus Compliance Report – CampusConnect
+# Syllabus Compliance Report – CampusConnect (Advanced Backend Edition)
 
-This document audits every source file and dependency in **CampusConnect – Student Management and Authentication System** against the **Backend Development Fundamentals (10 Modules)** syllabus.
+This audit verifies every source file and dependency directly against the actual code and the **Backend Development Fundamentals (10 Modules)** syllabus.
 
 ---
 
 ## 1. File-by-File Compliance Audit
 
-| File Name | Concepts Used | Syllabus Module(s) | Dependencies Used | Compliance Status |
+| File Name | Concepts Used | Relevant Module(s) | Dependencies Used | Within Syllabus? |
 | :--- | :--- | :--- | :--- | :--- |
-| `package.json` | NPM project configuration, scripts (`start`, `dev`), CommonJS module setup | Module 1 (Node.js & Express Fundamentals) | `express`, `mongoose`, `bcryptjs`, `jsonwebtoken`, `dotenv`, `cors`, `nodemon` (dev) | **Compliant** *(see note on `cors` below)* |
-| `server.js` | Express app setup, `express.json()` JSON parsing, `cors()` middleware, health check route (`GET /api/health`), modular route mounting, 404 handler, centralized error-handling middleware, MongoDB Atlas connection via Mongoose, `module.exports = app` | Module 1, Module 3, Module 5, Module 8, Module 10 | `dotenv`, `express`, `cors`, `mongoose` | **Compliant** |
-| `models/Student.js` | Mongoose Schema design (`name`, `email`, `password`, `studentId`, `department`, `year`, `phone`, `role`), validation rules (`required`, `unique`, `trim`, `lowercase`, `min`, `max`, `enum`, `default`), timestamps, `toJSON` transform to hide `password` | Module 4, Module 8, Module 9 | `mongoose` | **Compliant** |
-| `middlewares/authenticateToken.js` | Custom Express middleware, reading `Authorization: Bearer <token>` header, JWT verification, attaching decoded user info to `req.user`, HTTP `401`/`403` responses | Module 4, Module 5, Module 10 | `jsonwebtoken` | **Compliant** |
-| `middlewares/authorizeAdmin.js` | Custom Express middleware, Role-Based Access Control (RBAC) checking `req.user.role === "admin"`, protected route enforcement, HTTP `403` response | Module 4, Module 5, Module 10 | None (pure JavaScript) | **Compliant** |
-| `controllers/authController.js` | Student registration (single object and bulk array), required field validation, duplicate email/studentId checks, password hashing (`bcryptjs`), login credential verification, JWT generation (`1d` expiry), `async/await` with `try/catch` error handling | Module 1, Module 3, Module 4, Module 6 (`async/await` & error handling), Module 8, Module 10 | `bcryptjs`, `jsonwebtoken`, `models/Student.js` | **Compliant** |
-| `controllers/studentController.js` | Student profile read/update (restricted allowed fields), admin student CRUD (`find`, `findById`, `findByIdAndUpdate`, `findByIdAndDelete`), MongoDB `ObjectId` validation, case-insensitive regex filtering (`department`), exact filtering (`year`), optional sorting (`sort`), optional pagination (`page`, `limit`), password re-hashing on admin update, excluding `password` with `.select("-password")` | Module 1, Module 3, Module 4, Module 6 (`async/await` & error handling), Module 8, Module 9, Module 10 | `bcryptjs`, `mongoose`, `models/Student.js` | **Compliant** |
-| `routes/authRoutes.js` | Modular Express routing (`express.Router()`), mapping `POST /register` and `POST /login` to controller functions | Module 1, Module 3, Module 4 | `express`, `controllers/authController.js` | **Compliant** |
-| `routes/studentRoutes.js` | Modular Express routing, route ordering (`/profile` before `/:id`), chaining authentication and authorization middlewares before protected CRUD controllers | Module 1, Module 3, Module 5, Module 9, Module 10 | `express`, `middlewares/authenticateToken.js`, `middlewares/authorizeAdmin.js`, `controllers/studentController.js` | **Compliant** |
+| `package.json` | NPM config, CommonJS setup, scripts (`start`, `dev`, `create-admin`) | Module 1 | `express`, `mongoose`, `bcryptjs`, `jsonwebtoken`, `dotenv`, `cors`, `nodemon` (dev) | **Yes** *(see `cors` note below)* |
+| `config/db.js` | Environment-driven MongoDB Atlas connection using Mongoose and `async/await` | Module 6 (`async/await`), Module 8 | `mongoose` | **Yes** |
+| `server.js` | Express setup, `express.json()`, `cors()`, standardized `/api/health`, modular routes, 404 handler, centralized error handler mount, connect-before-listen startup with `server.on("error")`, `module.exports = app` | Module 1, Module 3, Module 5, Module 8, Module 10 | `dotenv`, `express`, `cors`, `config/db.js`, `routes/*.js`, `middlewares/errorHandler.js` | **Yes** |
+| `models/Student.js` | Mongoose Schema (`name`, `email`, `password`, `studentId`, `department`, `year`, `phone`, `role`), validation rules, unique indexes, timestamps, `toJSON` password removal | Module 4, Module 8, Module 9 | `mongoose` | **Yes** |
+| `utils/validators.js` | Reusable pure-JavaScript validation helpers (plain object, email, password, phone, year, strict 24-hex ObjectId, regex escape, field picker) | Module 1, Module 3, Module 8 | `mongoose` | **Yes** |
+| `middlewares/authenticateToken.js` | Custom middleware, strict `Bearer <token>` parsing, JWT verification, expired vs invalid handling, attaching verified payload to `req.user`, consistent `401`/`403` JSON | Module 4, Module 5, Module 10 | `jsonwebtoken` | **Yes** |
+| `middlewares/authorizeAdmin.js` | Custom middleware, RBAC (`req.user.role === "admin"`), consistent `401`/`403` JSON | Module 4, Module 5, Module 10 | None (pure JavaScript) | **Yes** |
+| `middlewares/errorHandler.js` | Centralized error-handling middleware for invalid JSON, `CastError`, `ValidationError`, duplicate keys (`11000`), JWT errors, and masked `500` responses | Module 1, Module 5, Module 8, Module 10 | None (pure JavaScript) | **Yes** |
+| `controllers/authController.js` | Single-student public registration (forces `role: "student"`), field validation, duplicate check, `bcryptjs` hashing, login credential verification, JWT signing with env secret & expiry, standardized JSON responses, `async/await` + `next(error)` | Module 1, Module 3, Module 4, Module 6 (`async/await`), Module 8, Module 10 | `bcryptjs`, `jsonwebtoken`, `models/Student.js`, `utils/validators.js` | **Yes** |
+| `controllers/studentController.js` | Profile read/update (allowed fields only), admin CRUD (`find`, `findById`, `findByIdAndUpdate`, `findByIdAndDelete`, `countDocuments`), last-admin deletion/demotion protection, case-insensitive regex `department` filter, `year` filter, allow-listed sorting, bounded pagination with metadata, password re-hashing, standardized JSON responses | Module 1, Module 3, Module 4, Module 6 (`async/await`), Module 8, Module 9, Module 10 | `bcryptjs`, `models/Student.js`, `utils/validators.js` | **Yes** |
+| `routes/authRoutes.js` | Modular Express `Router()`, `POST /register`, `POST /login` | Module 1, Module 3, Module 4 | `express`, `controllers/authController.js` | **Yes** |
+| `routes/studentRoutes.js` | Modular Express `Router()`, `/profile` ordered before `/:id`, chaining `authenticateToken` and `authorizeAdmin` | Module 1, Module 3, Module 5, Module 9, Module 10 | `express`, `middlewares/*.js`, `controllers/studentController.js` | **Yes** |
+| `scripts/createAdmin.js` | One-time CLI admin creation script using env variables, validation, duplicate check, `bcryptjs` hashing, clean DB disconnect | Module 1, Module 4, Module 6 (`async/await`), Module 8, Module 10 | `dotenv`, `mongoose`, `bcryptjs`, `config/db.js`, `models/Student.js`, `utils/validators.js` | **Yes** |
 
 ---
 
 ## 2. Dependency Review
 
-| Package | Type | Purpose | Status |
+| Package | Type | Approved? | Reason |
 | :--- | :--- | :--- | :--- |
-| `express` | Runtime | Web framework, REST routing, JSON parsing, middleware | Approved |
-| `mongoose` | Runtime | MongoDB Atlas connection, schema validation, CRUD queries | Approved |
-| `bcryptjs` | Runtime | Password hashing and verification | Approved |
-| `jsonwebtoken` | Runtime | JWT token signing and validation | Approved |
-| `dotenv` | Runtime | Loading `PORT`, `MONGODB_URL`, and `JWT_SECRET` from `.env` | Approved |
-| `cors` | Runtime | Standard Express CORS middleware specified in the initial CampusConnect project requirements | Approved Project Requirement |
-| `nodemon` | Dev | Auto-restart during local Node.js development (Module 1 / NPM) | Approved Dev Tool |
+| `express` | Runtime | **Yes** | REST routing, middleware, JSON handling |
+| `mongoose` | Runtime | **Yes** | MongoDB Atlas ODM, schema validation, CRUD |
+| `bcryptjs` | Runtime | **Yes** | Password hashing and comparison |
+| `jsonwebtoken` | Runtime | **Yes** | JWT generation and verification |
+| `dotenv` | Runtime | **Yes** | Environment configuration (`.env`) |
+| `cors` | Runtime | **Yes** | Explicitly approved in stack for browser API access |
+| `nodemon` | Dev | **Yes** | Local NPM dev auto-reloader |
 
-### Restricted Technologies Check
-None of the following are used anywhere in the project:
-- TypeScript
-- React / Next.js backend
-- Prisma / Sequelize
-- Redis
-- GraphQL
-- Docker
-- Microservices
-- Socket.io
-- Third-party authentication platforms
+No restricted technologies are installed or used (no TypeScript, React/Next.js backend, Prisma, Sequelize, Redis, GraphQL, Docker, microservices, Socket.io, Firebase, Supabase, or third-party auth/validation libraries).
 
 ---
 
 ## 3. Syllabus Module Coverage
 
-| Module | Topic | Status in CampusConnect |
+| Module | Topic | Status |
 | :--- | :--- | :--- |
-| Module 1 | Node.js and Express.js Fundamentals | Covered (`server.js`, `routes/*.js`, `package.json`) |
-| Module 2 | SQLite and Relational Database Operations | **Not applicable** — CampusConnect is a MongoDB Atlas project; SQLite was intentionally not added per Section 6 |
-| Module 3 | RESTful API Development and Validation | Covered (REST endpoints, HTTP status codes, JSON handling, params/query validation) |
-| Module 4 | Authentication and User Management | Covered (`authController.js`, `authenticateToken.js`, `bcryptjs`, `jsonwebtoken`) |
-| Module 5 | Middleware, Authorization and Error Handling | Covered (`authenticateToken.js`, `authorizeAdmin.js`, 404 & error handler in `server.js`) |
-| Module 6 | File Handling and Asynchronous Operations | **Partially covered naturally** (`async/await`, Promises, asynchronous error handling). Node.js `fs` / Buffers were intentionally not added per Section 6 |
-| Module 7 | Streams and Data Processing | **Not applicable** — Streams and piping are not required by the approved CampusConnect scope and were intentionally not added per Section 6 |
-| Module 8 | MongoDB and Node.js Integration | Covered (MongoDB Atlas connection, Mongoose schema & model) |
-| Module 9 | MongoDB CRUD APIs and Query Operations | Covered (CRUD methods, case-insensitive `department` filter, `year` filter, sorting, pagination, Postman testing) |
-| Module 10 | Secure MongoDB APIs and Backend Integration | Covered (password hashing, JWT auth, RBAC, protected MongoDB APIs, error handling) |
-
----
-
-## 4. Scope Boundary Check
-
-Implemented features match the approved **CampusConnect** scope only:
-- Student registration (single and bulk array import for Postman testing)
-- Student login with JWT
-- Password hashing (`bcryptjs`)
-- Student profile view and update (`name`, `department`, `year`, `phone` only)
-- Admin and student roles with RBAC middleware
-- Admin student CRUD (`GET`, `GET /:id`, `PUT /:id`, `DELETE /:id`)
-- Request validation and centralized error handling
-- Filtering (`department`, `year`), sorting (`sort`), and pagination (`page`, `limit`)
-
-No unrelated modules (attendance, fees, payments, notifications, chat, library management, or examination management) were added.
+| Module 1 | Node.js and Express.js Fundamentals | Implemented |
+| Module 2 | SQLite and Relational Database Operations | **Not implemented / not required** — CampusConnect uses MongoDB Atlas |
+| Module 3 | RESTful API Development and Validation | Implemented |
+| Module 4 | Authentication and User Management | Implemented |
+| Module 5 | Middleware, Authorization and Error Handling | Implemented |
+| Module 6 | File Handling and Asynchronous Operations | **Partially applicable** — `async/await`, Promises, and async error handling are implemented; Node.js `fs` and Buffers are **not implemented** |
+| Module 7 | Streams and Data Processing | **Not implemented / not required** — no file streaming in approved scope |
+| Module 8 | MongoDB and Node.js Integration | Implemented |
+| Module 9 | MongoDB CRUD APIs and Query Operations | Implemented (CRUD, filtering, case-insensitive search, sorting, pagination, Postman collection) |
+| Module 10 | Secure MongoDB APIs and Backend Integration | Implemented (forced student role, secure admin script, last-admin protection, hashing, JWT, RBAC, centralized errors) |

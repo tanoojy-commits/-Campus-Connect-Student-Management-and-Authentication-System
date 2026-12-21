@@ -1,0 +1,376 @@
+{
+  "info": {
+    "name": "CampusConnect - Student Management & Auth API",
+    "description": "Comprehensive Postman Collection v2.1 covering all endpoints and edge-case tests for CampusConnect.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "studentToken", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "studentId", "value": "" },
+    { "key": "expiredToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "item": [
+        {
+          "name": "Health Check (200)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/health",
+            "description": "Expected: 200 OK with success: true, data.status: 'OK'."
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Authentication",
+      "item": [
+        {
+          "name": "Register Student - Success (201)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Aarav Sharma\",\n  \"email\": \"aarav.sharma@campus.edu\",\n  \"password\": \"Password123!\",\n  \"studentId\": \"CC2026001\",\n  \"department\": \"Computer Science\",\n  \"year\": 2,\n  \"phone\": \"9876543210\"\n}"
+            },
+            "description": "Expected: 201 Created, role is 'student', password omitted."
+          }
+        },
+        {
+          "name": "Register - Invalid Data (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Bad User\",\n  \"email\": \"not-an-email\",\n  \"password\": \"123\",\n  \"studentId\": \"CC2026999\",\n  \"department\": \"CSE\",\n  \"year\": 5\n}"
+            },
+            "description": "Expected: 400 Bad Request."
+          }
+        },
+        {
+          "name": "Register - Duplicate Email (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Duplicate Email\",\n  \"email\": \"aarav.sharma@campus.edu\",\n  \"password\": \"Password123!\",\n  \"studentId\": \"CC2026002\",\n  \"department\": \"Computer Science\",\n  \"year\": 2\n}"
+            },
+            "description": "Expected: 400 Bad Request - Email or Student ID already exists."
+          }
+        },
+        {
+          "name": "Register - Duplicate Student ID (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Duplicate ID\",\n  \"email\": \"other.student@campus.edu\",\n  \"password\": \"Password123!\",\n  \"studentId\": \"CC2026001\",\n  \"department\": \"Computer Science\",\n  \"year\": 2\n}"
+            },
+            "description": "Expected: 400 Bad Request - Email or Student ID already exists."
+          }
+        },
+        {
+          "name": "Register - Attempt Public Admin (201, forced student)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Role Test\",\n  \"email\": \"roletest@campus.edu\",\n  \"password\": \"Password123!\",\n  \"studentId\": \"CC2026099\",\n  \"department\": \"Electronics\",\n  \"year\": 1,\n  \"role\": \"admin\"\n}"
+            },
+            "description": "Expected: 201 Created, data.role MUST be 'student' (ignores 'admin')."
+          }
+        },
+        {
+          "name": "Login - Student Success (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.token) { pm.collectionVariables.set('studentToken', json.data.token); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"aarav.sharma@campus.edu\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "description": "Expected: 200 OK with data.token. Automatically saves studentToken."
+          }
+        },
+        {
+          "name": "Login - Admin Success (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.token) { pm.collectionVariables.set('adminToken', json.data.token); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@campus.edu\",\n  \"password\": \"StrongPassword123!\"\n}"
+            },
+            "description": "Expected: 200 OK with data.token. Automatically saves adminToken. Create admin first with scripts/createAdmin.js."
+          }
+        },
+        {
+          "name": "Login - Invalid Credentials (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"aarav.sharma@campus.edu\",\n  \"password\": \"WrongPassword\"\n}"
+            },
+            "description": "Expected: 400 Bad Request - Invalid credentials."
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Auth & RBAC Security",
+      "item": [
+        {
+          "name": "Missing JWT (401)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/students/profile",
+            "description": "Expected: 401 Unauthorized - Access Denied: No Token Provided."
+          }
+        },
+        {
+          "name": "Invalid JWT (403)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer invalid.jwt.token" }],
+            "url": "{{baseUrl}}/api/students/profile",
+            "description": "Expected: 403 Forbidden - Invalid Token."
+          }
+        },
+        {
+          "name": "Expired JWT (403)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{expiredToken}}" }],
+            "url": "{{baseUrl}}/api/students/profile",
+            "description": "Expected: 403 Forbidden - Token Expired (set expiredToken variable to test)."
+          }
+        },
+        {
+          "name": "Student Accessing Admin Route (403)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{studentToken}}" }],
+            "url": "{{baseUrl}}/api/students",
+            "description": "Expected: 403 Forbidden - Access Denied: Admin privileges required."
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Student Self-Service Profile",
+      "item": [
+        {
+          "name": "View Own Profile (200)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{studentToken}}" }],
+            "url": "{{baseUrl}}/api/students/profile",
+            "description": "Expected: 200 OK with logged-in student data (no password)."
+          }
+        },
+        {
+          "name": "Update Own Profile (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{studentToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/students/profile",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Aarav K. Sharma\",\n  \"department\": \"Computer Science\",\n  \"year\": 3,\n  \"phone\": \"9988776655\",\n  \"role\": \"admin\",\n  \"studentId\": \"HACKED\"\n}"
+            },
+            "description": "Expected: 200 OK. role and studentId are ignored and remain unchanged."
+          }
+        },
+        {
+          "name": "Invalid Profile Update - Forbidden Fields Only (400)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{studentToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/students/profile",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"admin\",\n  \"email\": \"hacked@campus.edu\",\n  \"password\": \"NewPass123!\"\n}"
+            },
+            "description": "Expected: 400 Bad Request - No valid profile fields provided."
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Admin Student Management",
+      "item": [
+        {
+          "name": "List All Students (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "const s = (json.data || []).find(x => x.role === 'student');",
+                  "if (s) { pm.collectionVariables.set('studentId', s._id); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/students",
+            "description": "Expected: 200 OK with data array and pagination object. Saves a studentId automatically."
+          }
+        },
+        {
+          "name": "Filter by Department (200)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/students?department=computer",
+            "description": "Expected: 200 OK, case-insensitive department match."
+          }
+        },
+        {
+          "name": "Filter by Year (200)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/students?year=2",
+            "description": "Expected: 200 OK, only year 2 records."
+          }
+        },
+        {
+          "name": "Sort Students Descending by Year (200)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/students?sort=-year",
+            "description": "Expected: 200 OK, sorted descending by year."
+          }
+        },
+        {
+          "name": "Paginate Students (200)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/students?page=1&limit=5",
+            "description": "Expected: 200 OK, up to 5 records with pagination metadata."
+          }
+        },
+        {
+          "name": "Invalid Pagination (400)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/students?page=0&limit=100",
+            "description": "Expected: 400 Bad Request."
+          }
+        },
+        {
+          "name": "Get Student by ID (200)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/students/{{studentId}}",
+            "description": "Expected: 200 OK with single student record."
+          }
+        },
+        {
+          "name": "Update Student by ID (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/students/{{studentId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"department\": \"Data Science\",\n  \"year\": 3\n}"
+            },
+            "description": "Expected: 200 OK with updated student record."
+          }
+        },
+        {
+          "name": "Update Student - Duplicate Email (400)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/students/{{studentId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@campus.edu\"\n}"
+            },
+            "description": "Expected: 400 Bad Request - Email or Student ID already exists."
+          }
+        },
+        {
+          "name": "Delete Student by ID (200)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/students/{{studentId}}",
+            "description": "Expected: 200 OK - Student record deleted successfully."
+          }
+        },
+        {
+          "name": "Get Missing Student Record (404)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/students/507f1f77bcf86cd799439099",
+            "description": "Expected: 404 Not Found - Student not found."
+          }
+        }
+      ]
+    }
+  ]
+}

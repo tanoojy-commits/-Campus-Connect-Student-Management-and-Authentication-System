@@ -1,186 +1,177 @@
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const Student = require("../models/Student");
+const {
+  isPlainObject,
+  isNonEmptyString,
+  isValidEmail,
+  isValidPassword,
+  isValidPhone,
+  isValidYear,
+} = require("../utils/validators");
 
 /**
  * POST /api/auth/register
- * Register a new student account.
+ * Public registration for a single student account.
+ * Always assigns role = "student" and ignores any role supplied in req.body.
  */
 const register = async (req, res, next) => {
   try {
-    // Support bulk registration when an array of student objects is sent
-    if (Array.isArray(req.body)) {
-      if (req.body.length === 0) {
-        return res
-          .status(400)
-          .json({ message: "Request body array cannot be empty" });
-      }
-
-      const created = [];
-      const skipped = [];
-
-      for (const item of req.body) {
-        const {
-          name,
-          email,
-          password,
-          studentId,
-          department,
-          year,
-          phone,
-          role,
-        } = item || {};
-
-        if (
-          !name ||
-          !email ||
-          !password ||
-          !studentId ||
-          !department ||
-          year === undefined ||
-          year === null ||
-          year === ""
-        ) {
-          skipped.push({
-            email: email || null,
-            studentId: studentId || null,
-            reason:
-              "Missing required fields: name, email, password, studentId, department, and year are required",
-          });
-          continue;
-        }
-
-        const normalizedEmail = String(email).toLowerCase().trim();
-        const trimmedStudentId = String(studentId).trim();
-
-        const existingStudent = await Student.findOne({
-          $or: [{ email: normalizedEmail }, { studentId: trimmedStudentId }],
-        });
-
-        if (existingStudent) {
-          skipped.push({
-            email: normalizedEmail,
-            studentId: trimmedStudentId,
-            reason: "Email or Student ID already exists",
-          });
-          continue;
-        }
-
-        const hashedPassword = await bcrypt.hash(password, 10);
-
-        const student = await Student.create({
-          name,
-          email: normalizedEmail,
-          password: hashedPassword,
-          studentId: trimmedStudentId,
-          department,
-          year,
-          ...(phone !== undefined && { phone }),
-          ...(role !== undefined && { role }),
-        });
-
-        const studentResponse = student.toObject();
-        delete studentResponse.password;
-        created.push(studentResponse);
-      }
-
-      return res.status(201).json({
-        message: `Registered ${created.length} student(s)`,
-        createdCount: created.length,
-        skippedCount: skipped.length,
-        students: created,
-        skipped,
+    if (!isPlainObject(req.body)) {
+      return res.status(400).json({
+        success: false,
+        message: "Request body must be a JSON object",
       });
     }
 
-    const { name, email, password, studentId, department, year, phone, role } =
-      req.body || {};
+    const { name, email, password, studentId, department, year, phone } =
+      req.body;
 
+    // Validate required fields
     if (
-      !name ||
-      !email ||
-      !password ||
-      !studentId ||
-      !department ||
+      !isNonEmptyString(name) ||
+      !isNonEmptyString(email) ||
+      password === undefined ||
+      !isNonEmptyString(studentId) ||
+      !isNonEmptyString(department) ||
       year === undefined ||
       year === null ||
       year === ""
     ) {
       return res.status(400).json({
+        success: false,
         message:
-          "Missing required fields: name, email, password, studentId, department, and year are required",
+          "Missing or invalid required fields: name, email, password, studentId, department, and year are required",
       });
     }
 
-    const normalizedEmail = String(email).toLowerCase().trim();
-    const trimmedStudentId = String(studentId).trim();
+    if (!isValidEmail(email)) {
+      return res.status(400).json({
+        success: false,
+        message: "Please provide a valid email address",
+      });
+    }
+
+    if (!isValidPassword(password)) {
+      return res.status(400).json({
+        success: false,
+        message: "Password must be a string with at least 6 characters",
+      });
+    }
+
+    if (!isValidYear(year)) {
+      return res.status(400).json({
+        success: false,
+        message: "Year must be an integer between 1 and 4",
+      });
+    }
+
+    if (phone !== undefined && !isValidPhone(phone)) {
+      return res.status(400).json({
+        success: false,
+        message: "Please provide a valid phone number",
+      });
+    }
+
+    const normalizedEmail = email.toLowerCase().trim();
+    const trimmedStudentId = studentId.trim();
 
     const existingStudent = await Student.findOne({
       $or: [{ email: normalizedEmail }, { studentId: trimmedStudentId }],
     });
 
     if (existingStudent) {
-      return res
-        .status(400)
-        .json({ message: "Email or Student ID already exists" });
+      return res.status(400).json({
+        success: false,
+        message: "Email or Student ID already exists",
+      });
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
+    // Public registration always creates a student account (never accepts role from client)
     const student = await Student.create({
-      name,
+      name: name.trim(),
       email: normalizedEmail,
       password: hashedPassword,
       studentId: trimmedStudentId,
-      department,
-      year,
-      ...(phone !== undefined && { phone }),
-      ...(role !== undefined && { role }),
+      department: department.trim(),
+      year: Number(year),
+      phone: phone !== undefined ? phone.trim() : "",
+      role: "student",
     });
 
     const studentResponse = student.toObject();
     delete studentResponse.password;
 
-    return res.status(201).json(studentResponse);
+    return res.status(201).json({
+      success: true,
+      message: "Student registered successfully",
+      data: studentResponse,
+    });
   } catch (error) {
-    if (error.name === "ValidationError") {
-      return res.status(400).json({ message: error.message });
-    }
-    if (error.code === 11000) {
-      return res
-        .status(400)
-        .json({ message: "Email or Student ID already exists" });
-    }
     return next(error);
   }
 };
 
 /**
  * POST /api/auth/login
- * Authenticate a student/admin and return a signed JWT.
+ * Authenticate a student or admin and return a signed JWT.
  */
 const login = async (req, res, next) => {
   try {
-    const { email, password } = req.body || {};
-
-    if (!email || !password) {
-      return res
-        .status(400)
-        .json({ message: "Email and password are required" });
+    if (!isPlainObject(req.body)) {
+      return res.status(400).json({
+        success: false,
+        message: "Request body must be a JSON object",
+      });
     }
 
-    const normalizedEmail = String(email).toLowerCase().trim();
+    const { email, password } = req.body;
+
+    if (!isNonEmptyString(email) || typeof password !== "string" || !password) {
+      return res.status(400).json({
+        success: false,
+        message: "Email and password are required",
+      });
+    }
+
+    if (!isValidEmail(email)) {
+      return res.status(400).json({
+        success: false,
+        message: "Please provide a valid email address",
+      });
+    }
+
+    const normalizedEmail = email.toLowerCase().trim();
     const user = await Student.findOne({ email: normalizedEmail });
 
+    // Use a consistent message so attackers cannot tell whether email or password failed
     if (!user) {
-      return res.status(400).json({ message: "Invalid credentials" });
+      return res.status(400).json({
+        success: false,
+        message: "Invalid credentials",
+      });
     }
 
     const isPasswordValid = await bcrypt.compare(password, user.password);
 
     if (!isPasswordValid) {
-      return res.status(400).json({ message: "Invalid credentials" });
+      return res.status(400).json({
+        success: false,
+        message: "Invalid credentials",
+      });
     }
+
+    if (!process.env.JWT_SECRET) {
+      console.error("JWT_SECRET is not configured in environment variables");
+      return res.status(500).json({
+        success: false,
+        message: "Internal Server Error",
+      });
+    }
+
+    const jwtExpiresIn = process.env.JWT_EXPIRES_IN || "1d";
 
     const token = jwt.sign(
       {
@@ -190,10 +181,14 @@ const login = async (req, res, next) => {
         studentId: user.studentId,
       },
       process.env.JWT_SECRET,
-      { expiresIn: "1d" }
+      { expiresIn: jwtExpiresIn }
     );
 
-    return res.status(200).json({ token });
+    return res.status(200).json({
+      success: true,
+      message: "Login successful",
+      data: { token },
+    });
   } catch (error) {
     return next(error);
   }
