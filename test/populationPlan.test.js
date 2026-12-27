@@ -2,13 +2,13 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { buildPopulationPlan } = require("../utils/studentPopulationPlan");
 
-test("combines recognized aliases within each year", () => {
+test("combines case-insensitive department names within each year", () => {
   const plan = buildPopulationPlan([
-    { _id: { department: "cse", year: 2 }, count: 2 },
-    { _id: { department: "Computer Science", year: 2 }, count: 1 },
-    { _id: { department: "CSE", year: 1 }, count: 4 },
+    { _id: { department: "aide", year: 2 }, count: 2 },
+    { _id: { department: "AIDE", year: 2 }, count: 1 },
+    { _id: { department: "AIDE", year: 1 }, count: 4 },
   ]);
-  const secondYear = plan.groups.find((group) => group.department === "Computer Science Engineering" && group.year === 2);
+  const secondYear = plan.groups.find((group) => group.department === "AIDE" && group.year === 2);
   assert.equal(secondYear.existing, 3);
   assert.equal(secondYear.needed, 7);
   assert.equal(plan.years[0].existing, 4);
@@ -17,11 +17,11 @@ test("combines recognized aliases within each year", () => {
 
 test("preserves groups above target and reports unmapped groups", () => {
   const plan = buildPopulationPlan([
-    { _id: { department: "Data Science", year: 3 }, count: 12 },
+    { _id: { department: "AIDS", year: 3 }, count: 12 },
     { _id: { department: "Unlisted", year: 1 }, count: 2 },
     { _id: { department: "Civil", year: 9 }, count: 1 },
   ]);
-  const group = plan.groups.find((entry) => entry.department === "Data Science" && entry.year === 3);
+  const group = plan.groups.find((entry) => entry.department === "AIDS" && entry.year === 3);
   assert.equal(group.needed, 0);
   assert.equal(group.expected, 12);
   assert.equal(plan.unmapped.length, 2);

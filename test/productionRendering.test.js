@@ -1,0 +1,73 @@
+const { test, before, after } = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const http = require("node:http");
+const { JSDOM, VirtualConsole } = require("jsdom");
+
+const dist = path.join(__dirname, "..", "frontend", "dist");
+const html = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+const scriptPath = html.match(/src="(\/assets\/[^\"]+\.js)"/)?.[1];
+assert.ok(scriptPath, "Build the frontend before running production rendering tests");
+const bundle = fs.readFileSync(path.join(dist, scriptPath), "utf8");
+
+let server;
+let origin;
+let role;
+
+before(async () => {
+  // Only synthetic, read-only responses are used. No database is connected.
+  server = http.createServer((req, res) => {
+    const profile = { _id: "example", name: "Example User", role, studentId: "TEST001", department: "Computer Science", year: 1 };
+    const data = {
+      "/api/students/profile": profile,
+      "/api/students/stats": { totalStudents: 1, totalDepartments: 1, departmentCounts: [], recentStudents: [], presentToday: 0, absentToday: 0, pendingLeaves: 0, totalAnnouncements: 0 },
+      "/api/attendance/my-summary": { total: 0, present: 0, absent: 0, percentage: 0 },
+      "/api/leaves/my": [],
+      "/api/announcements": [],
+      "/api/assessments": [],
+      "/api/assessments/my": [],
+      "/api/activity-logs": [],
+    }[req.url];
+    res.writeHead(data === undefined ? 404 : 200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ success: data !== undefined, data }));
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  origin = `http://127.0.0.1:${server.address().port}`;
+});
+
+after(async () => {
+  if (server) await new Promise((resolve) => server.close(resolve));
+});
+
+async function render(route, fixtureRole, expected) {
+  role = fixtureRole;
+  const errors = [];
+  const console = new VirtualConsole();
+  console.on("jsdomError", (error) => errors.push(error.message));
+  console.on("error", (error) => errors.push(String(error)));
+  const dom = new JSDOM(html, { url: origin + route, runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: console });
+  try {
+    if (fixtureRole) dom.window.sessionStorage.setItem("cc_token", "synthetic-ui-fixture");
+    dom.window.eval(bundle);
+    const deadline = Date.now() + 5000;
+    while (!dom.window.document.body.textContent.includes(expected) && Date.now() < deadline) {
+      await new Promise((resolve) => setTimeout(resolve, 30));
+    }
+    assert.ok(dom.window.document.body.textContent.includes(expected), `Expected ${expected} at ${route}`);
+    assert.deepEqual(errors, []);
+  } finally {
+    dom.window.close();
+  }
+}
+
+test("production homepage renders", () => render("/", null, "CampusConnect"));
+test("production student login renders", () => render("/login", null, "Student Portal"));
+test("production admin login renders", () => render("/admin/login", null, "Administrator Portal"));
+test("production student dashboard renders with a synthetic profile", () => render("/student/dashboard", "student", "Welcome, Example User"));
+test("production admin dashboard renders with synthetic data", () => render("/admin/dashboard", "admin", "Administration dashboard"));
+test("production assessment and log pages render", async () => {
+  await render("/student/assessments", "student", "Your published results");
+  await render("/admin/assessments", "admin", "Manage marks and publish results");
+  await render("/admin/activity-logs", "admin", "Read-only history");
+});

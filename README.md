@@ -1,5 +1,72 @@
 # CampusConnect – Full-Stack Student Management & Authentication System
 
+## Departments, assessments and activity logs
+
+Student forms use AIDE, AIML, AIDS, AIQE, AIAGA and CSE CORE, with years 1–4.
+Existing records are not migrated. The admin dashboard reports records with
+unrecognized departments so they can be reviewed individually.
+
+Assessments use the four subjects in `shared/subjects.json`. Admins can create
+drafts, edit marks, publish and delete results. Students see their own published
+results and subject totals. The admin Activity Logs page is read-only.
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| POST | /api/assessments | Create an assessment |
+| GET | /api/assessments | List assessments, optionally filter by department, year, subject or student ID |
+| GET | /api/assessments/my | List the current student's published results |
+| PUT | /api/assessments/:id | Update fields or publish with `{"published":true}` |
+| DELETE | /api/assessments/:id | Delete an assessment |
+| GET | /api/activity-logs | List logs with optional date, action, module, student and page filters |
+
+Example assessment body, using an existing student ID in place of the placeholder
+
+```json
+{
+  "studentId": "REPLACE_WITH_STUDENT_ID",
+  "department": "AIDE",
+  "year": 1,
+  "subject": "Backend Development Fundamentals",
+  "assessmentName": "Assignment 1",
+  "assessmentDate": "2026-12-27",
+  "maximumMarks": 20,
+  "obtainedMarks": 16,
+  "published": false
+}
+```
+
+Activity entries are written after successful mutations. Bulk attendance records
+are logged individually. A log write failure is reported in the response as a
+warning and in the server log. The original change may already have been saved.
+These writes are not transactional. Direct Atlas edits bypass application logs.
+
+### Build and test
+
+Run `npm ci`, then `npm run build` and `npm run test:production` to check the
+compiled UI with synthetic, in-memory API responses. Run
+`npm run test:population` and `node --test test/assessmentData.test.js` for
+the data validation tests. These tests do not connect to Atlas.
+
+For Render, use the repository root, build with `npm ci && npm run build` and
+start with `npm start`. Configure the existing environment variables
+`MONGODB_URL`, `JWT_SECRET`, `FRONTEND_URL` and any existing admin setup
+variables in the service environment. Render supplies `PORT`. The frontend
+production API base is `/api`.
+
+For manual integration checks use a separate test database. Create an assessment,
+publish it, refresh the page and check the student's results. Check the log list
+after each successful change. Use the included Postman collection with your
+own test environment values.
+
+### Fictional student profiles
+
+`database-import/students.profiles.json` contains 240 fictional profiles,
+10 per department and year. It is a profile template and lacks the required
+password field, so it is **not import-ready**. Do not import it directly.
+Run `node scripts/checkStudentImport.js` to check the file for duplicates and
+group counts. The optional `--database` flag performs a read-only collision
+count against the configured database. Neither command imports records.
+
 A complete full-stack web application built with **React + Vite + Tailwind CSS** on the frontend and a syllabus-compliant **Node.js + Express.js + MongoDB Atlas (Mongoose)** backend.
 
 ## Objectives

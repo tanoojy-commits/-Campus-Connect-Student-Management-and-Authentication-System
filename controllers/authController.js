@@ -1,6 +1,7 @@
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const Student = require("../models/Student");
+const { recordActivity } = require("../utils/activityLog");
 const {
   isPlainObject,
   isNonEmptyString,
@@ -103,11 +104,16 @@ const register = async (req, res, next) => {
 
     const studentResponse = student.toObject();
     delete studentResponse.password;
+    const logResult = await recordActivity({ user: { id: student._id, role: "student" } }, {
+      action: "register", module: "students", targetId: student._id, studentId: student._id,
+      current: student, description: "Student registered.",
+    });
 
     return res.status(201).json({
       success: true,
       message: "Student registered successfully",
       data: studentResponse,
+      ...logResult,
     });
   } catch (error) {
     return next(error);

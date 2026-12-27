@@ -9,6 +9,7 @@
     "create-admin": "node scripts/createAdmin.js",
     "plan:students": "node scripts/planStudents.js",
     "test:population": "node --test test/populationPlan.test.js",
+    "test:production": "node --test test/productionRendering.test.js",
     "build": "npm --prefix frontend install --include=dev && npm --prefix frontend run build"
   },
   "keywords": [],
@@ -24,6 +25,7 @@
     "mongoose": "^9.13.6"
   },
   "devDependencies": {
+    "jsdom": "^29.1.1",
     "nodemon": "^3.1.14"
   }
 }

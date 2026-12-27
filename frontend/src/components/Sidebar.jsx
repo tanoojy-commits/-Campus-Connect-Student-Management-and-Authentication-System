@@ -9,6 +9,8 @@ import {
   Megaphone,
   CalendarDays,
   LogOut,
+  BookOpen,
+  ClipboardList,
   X,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
@@ -25,6 +27,8 @@ const Sidebar = ({ open, onClose }) => {
         { to: "/admin/attendance", label: "Attendance", icon: ClipboardCheck },
         { to: "/admin/announcements", label: "Announcements", icon: Megaphone },
         { to: "/admin/leaves", label: "Leave Requests", icon: CalendarDays },
+        { to: "/admin/assessments", label: "Assessments", icon: BookOpen },
+        { to: "/admin/activity-logs", label: "Activity Logs", icon: ClipboardList },
         { to: "/admin/profile", label: "My Profile", icon: UserCircle },
       ]
     : [
@@ -33,13 +37,9 @@ const Sidebar = ({ open, onClose }) => {
         { to: "/student/attendance", label: "My Attendance", icon: ClipboardCheck },
         { to: "/student/announcements", label: "Announcements", icon: Megaphone },
         { to: "/student/leaves", label: "Leave Requests", icon: CalendarDays },
+        { to: "/student/assessments", label: "My Assessments", icon: BookOpen },
       ];
 
-  const handleLogout = () => {
-    logout();
-    if (onClose) onClose();
-    navigate("/login");
-  };
 
   return (
     <>
@@ -70,6 +70,7 @@ const Sidebar = ({ open, onClose }) => {
                 {isAdmin ? "Admin Portal" : "Student Portal"}
               </p>
             </div>
+
           </div>
 
           <button
@@ -107,7 +108,7 @@ const Sidebar = ({ open, onClose }) => {
           ))}
         </nav>
 
-        {/* Bottom user summary & logout */}
+        {/* Bottom user summary */}
         <div className="border-t border-white/10 p-4">
           <div className="mb-3 rounded-lg bg-white/5 px-3 py-2.5">
             <p className="truncate text-sm font-medium text-white">
@@ -119,13 +120,9 @@ const Sidebar = ({ open, onClose }) => {
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/15 px-3 py-2 text-sm font-medium text-slate-200 transition-colors hover:bg-white/10 hover:text-white"
-          >
-            <LogOut className="h-4 w-4" />
-            <span>Sign Out</span>
+          <button type="button" onClick={() => { logout(); onClose?.(); navigate("/login"); }}
+            className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/15 px-3 py-2 text-sm font-medium text-slate-200 hover:bg-white/10">
+            <LogOut className="h-4 w-4" /> Logout
           </button>
         </div>
       </aside>

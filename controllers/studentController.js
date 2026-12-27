@@ -4,7 +4,9 @@ const Attendance = require("../models/Attendance");
 const LeaveRequest = require("../models/LeaveRequest");
 const Announcement = require("../models/Announcement");
 const { academicDate } = require("../utils/academicDate");
-const { normalizeDepartment, departmentPattern } = require("../utils/departments");
+const { recordActivity } = require("../utils/activityLog");
+const { departments, normalizeDepartment, departmentPattern } = require("../utils/departments");
+const Assessment = require("../models/Assessment");
 const {
   isPlainObject,
   isNonEmptyString,
@@ -138,6 +140,7 @@ const updateProfile = async (req, res, next) => {
       });
     }
 
+    const previous = await Student.findById(req.user.id).select("-password");
     const updatedStudent = await Student.findByIdAndUpdate(
       req.user.id,
       updates,
@@ -151,10 +154,13 @@ const updateProfile = async (req, res, next) => {
       });
     }
 
+    const logResult = await recordActivity(req, { action: "update", module: "students", targetId: updatedStudent._id,
+      studentId: updatedStudent.role === "student" ? updatedStudent._id : null, previous, current: updatedStudent, description: "Profile updated." });
     return res.status(200).json({
       success: true,
       message: "Profile updated successfully",
       data: updatedStudent,
+      ...logResult,
     });
   } catch (error) {
     return next(error);
@@ -172,7 +178,10 @@ const getDashboardStats = async (_req, res, next) => {
       .sort({ createdAt: -1 });
 
     const studentsByYear = { year1: 0, year2: 0, year3: 0, year4: 0 };
-    const departmentMap = {};
+    const departmentMap = Object.fromEntries(departments.map(({ name }) => [name, {
+      department: name, count: 0, studentsByYear: { year1: 0, year2: 0, year3: 0, year4: 0 },
+    }]));
+    let unrecognizedDepartmentCount = 0;
     const now = new Date();
     const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
     const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
@@ -186,15 +195,8 @@ const getDashboardStats = async (_req, res, next) => {
         studentsByYear[`year${student.year}`] += 1;
       }
 
-      const rawDept = normalizeDepartment(student.department) || (student.department || "Unassigned").trim();
-      const key = rawDept.toLowerCase();
-      if (!departmentMap[key]) {
-        departmentMap[key] = {
-          department: rawDept,
-          count: 0,
-          studentsByYear: { year1: 0, year2: 0, year3: 0, year4: 0 },
-        };
-      }
+      const key = normalizeDepartment(student.department);
+      if (!key) { unrecognizedDepartmentCount += 1; continue; }
       departmentMap[key].count += 1;
       if (student.year >= 1 && student.year <= 4) {
         departmentMap[key].studentsByYear[`year${student.year}`] += 1;
@@ -219,7 +221,8 @@ const getDashboardStats = async (_req, res, next) => {
       message: "Dashboard statistics retrieved successfully",
       data: {
         totalStudents: allStudents.length,
-        totalDepartments: departmentCounts.length,
+        totalDepartments: departments.length,
+        unrecognizedDepartmentCount,
         registrationsThisMonth,
         presentToday,
         absentToday,
@@ -327,11 +330,14 @@ const createStudent = async (req, res, next) => {
 
     const studentResponse = student.toObject();
     delete studentResponse.password;
+    const logResult = await recordActivity(req, { action: "create", module: "students", targetId: student._id,
+      studentId: student._id, current: student, description: "Student added." });
 
     return res.status(201).json({
       success: true,
       message: "Student created successfully",
       data: studentResponse,
+      ...logResult,
     });
   } catch (error) {
     return next(error);
@@ -378,10 +384,9 @@ const getAllStudents = async (req, res, next) => {
     if (req.query.department !== undefined) {
       const trimmedDept = String(req.query.department).trim();
       if (trimmedDept !== "") {
-        filter.department = departmentPattern(trimmedDept) || {
-          $regex: escapeRegex(trimmedDept),
-          $options: "i",
-        };
+        const pattern = departmentPattern(trimmedDept);
+        if (!pattern) return res.status(400).json({ success: false, message: "Choose an approved department." });
+        filter.department = pattern;
       }
     }
 
@@ -532,6 +537,7 @@ const updateStudentById = async (req, res, next) => {
       });
     }
 
+    const previous = await Student.findById(id).select("-password");
     const updatedStudent = await Student.findByIdAndUpdate(id, updates, {
       new: true,
       runValidators: true,
@@ -544,10 +550,13 @@ const updateStudentById = async (req, res, next) => {
       });
     }
 
+    const logResult = await recordActivity(req, { action: "update", module: "students", targetId: updatedStudent._id,
+      studentId: updatedStudent.role === "student" ? updatedStudent._id : null, previous, current: updatedStudent, description: "Student record updated." });
     return res.status(200).json({
       success: true,
       message: "Student updated successfully",
       data: updatedStudent,
+      ...logResult,
     });
   } catch (error) {
     return next(error);
@@ -599,12 +608,18 @@ const deleteStudentById = async (req, res, next) => {
         message: "This student has leave history. The record cannot be deleted while that history is retained.",
       });
     }
+    if (await Assessment.exists({ studentId: id })) {
+      return res.status(409).json({ success: false, message: "This student has assessment history and cannot be deleted." });
+    }
     await Student.findByIdAndDelete(id);
+    const logResult = await recordActivity(req, { action: "delete", module: "students", targetId: id,
+      studentId: id, previous: existingStudent, description: "Student deleted." });
 
     return res.status(200).json({
       success: true,
       message: "Student record deleted successfully",
       data: { id },
+      ...logResult,
     });
   } catch (error) {
     return next(error);

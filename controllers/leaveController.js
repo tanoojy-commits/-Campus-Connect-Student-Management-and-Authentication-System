@@ -3,6 +3,7 @@ const LeaveRequest = require("../models/LeaveRequest");
 const Student = require("../models/Student");
 const { isAcademicDate } = require("../utils/academicDate");
 const { departmentPattern } = require("../utils/departments");
+const { recordActivity } = require("../utils/activityLog");
 
 const bad = (res, message) => res.status(400).json({ success: false, message });
 const studentFields = "name studentId department year";
@@ -23,7 +24,9 @@ const applyForLeave = async (req, res, next) => {
     });
     if (overlap) return res.status(409).json({ success: false, message: "These dates overlap a pending or approved request." });
     const data = await LeaveRequest.create({ studentId: student._id, leaveType, fromDate, toDate, reason: reason.trim(), status: "pending" });
-    return res.status(201).json({ success: true, data });
+    const result = await recordActivity(req, { action: "submit", module: "leaves", targetId: data._id,
+      studentId: student._id, current: data, description: "Leave request submitted." });
+    return res.status(201).json({ success: true, data, ...result });
   } catch (error) { return next(error); }
 };
 
@@ -37,12 +40,15 @@ const myLeaves = async (req, res, next) => {
 const cancelLeave = async (req, res, next) => {
   try {
     if (!isValidObjectId(req.params.id)) return bad(res, "Invalid leave request ID.");
+    const previous = await LeaveRequest.findOne({ _id: req.params.id, studentId: req.user.id, status: "pending" });
     const data = await LeaveRequest.findOneAndUpdate(
       { _id: req.params.id, studentId: req.user.id, status: "pending" },
       { status: "cancelled" }, { new: true, runValidators: true }
     );
     if (!data) return res.status(404).json({ success: false, message: "Pending request not found." });
-    return res.json({ success: true, data });
+    const result = await recordActivity(req, { action: "cancel", module: "leaves", targetId: data._id,
+      studentId: data.studentId, previous, current: data, description: "Leave request cancelled." });
+    return res.json({ success: true, data, ...result });
   } catch (error) { return next(error); }
 };
 
@@ -76,13 +82,16 @@ const reviewLeave = async (req, res, next) => {
       || typeof adminRemarks !== "string" || adminRemarks.trim().length > 2000) {
       return bad(res, "Provide a valid decision and remarks of up to 2000 characters.");
     }
+    const previous = await LeaveRequest.findOne({ _id: req.params.id, status: "pending" });
     const data = await LeaveRequest.findOneAndUpdate(
       { _id: req.params.id, status: "pending" },
       { status, adminRemarks: adminRemarks.trim(), reviewedBy: req.user.id },
       { new: true, runValidators: true }
     ).populate("studentId", studentFields);
     if (!data) return res.status(404).json({ success: false, message: "Pending request not found." });
-    return res.json({ success: true, data });
+    const result = await recordActivity(req, { action: status === "approved" ? "approve" : "reject", module: "leaves",
+      targetId: data._id, studentId: data.studentId?._id, previous, current: data, description: "Leave request reviewed." });
+    return res.json({ success: true, data, ...result });
   } catch (error) { return next(error); }
 };
 

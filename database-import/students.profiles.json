@@ -1,0 +1,2162 @@
+[
+  {
+    "name": "Aarav Rao",
+    "email": "252u1r8000@example.com",
+    "studentId": "252U1R8000",
+    "department": "AIDE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Aarav Sen",
+    "email": "252u1r8001@example.com",
+    "studentId": "252U1R8001",
+    "department": "AIDE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Aarav Shah",
+    "email": "252u1r8002@example.com",
+    "studentId": "252U1R8002",
+    "department": "AIDE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Aarav Patel",
+    "email": "252u1r8003@example.com",
+    "studentId": "252U1R8003",
+    "department": "AIDE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Aarav Nair",
+    "email": "252u1r8004@example.com",
+    "studentId": "252U1R8004",
+    "department": "AIDE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Aarav Das",
+    "email": "252u1r8005@example.com",
+    "studentId": "252U1R8005",
+    "department": "AIDE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Aarav Mehta",
+    "email": "252u1r8006@example.com",
+    "studentId": "252U1R8006",
+    "department": "AIDE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Aarav Kapoor",
+    "email": "252u1r8007@example.com",
+    "studentId": "252U1R8007",
+    "department": "AIDE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Aarav Joshi",
+    "email": "252u1r8008@example.com",
+    "studentId": "252U1R8008",
+    "department": "AIDE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Aarav Menon",
+    "email": "252u1r8009@example.com",
+    "studentId": "252U1R8009",
+    "department": "AIDE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Diya Rao",
+    "email": "252u1r8010@example.com",
+    "studentId": "252U1R8010",
+    "department": "AIDE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Diya Sen",
+    "email": "252u1r8011@example.com",
+    "studentId": "252U1R8011",
+    "department": "AIDE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Diya Shah",
+    "email": "252u1r8012@example.com",
+    "studentId": "252U1R8012",
+    "department": "AIDE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Diya Patel",
+    "email": "252u1r8013@example.com",
+    "studentId": "252U1R8013",
+    "department": "AIDE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Diya Nair",
+    "email": "252u1r8014@example.com",
+    "studentId": "252U1R8014",
+    "department": "AIDE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Diya Das",
+    "email": "252u1r8015@example.com",
+    "studentId": "252U1R8015",
+    "department": "AIDE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Diya Mehta",
+    "email": "252u1r8016@example.com",
+    "studentId": "252U1R8016",
+    "department": "AIDE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Diya Kapoor",
+    "email": "252u1r8017@example.com",
+    "studentId": "252U1R8017",
+    "department": "AIDE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Diya Joshi",
+    "email": "252u1r8018@example.com",
+    "studentId": "252U1R8018",
+    "department": "AIDE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Diya Menon",
+    "email": "252u1r8019@example.com",
+    "studentId": "252U1R8019",
+    "department": "AIDE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ishaan Rao",
+    "email": "252u1r8020@example.com",
+    "studentId": "252U1R8020",
+    "department": "AIDE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ishaan Sen",
+    "email": "252u1r8021@example.com",
+    "studentId": "252U1R8021",
+    "department": "AIDE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ishaan Shah",
+    "email": "252u1r8022@example.com",
+    "studentId": "252U1R8022",
+    "department": "AIDE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ishaan Patel",
+    "email": "252u1r8023@example.com",
+    "studentId": "252U1R8023",
+    "department": "AIDE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ishaan Nair",
+    "email": "252u1r8024@example.com",
+    "studentId": "252U1R8024",
+    "department": "AIDE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ishaan Das",
+    "email": "252u1r8025@example.com",
+    "studentId": "252U1R8025",
+    "department": "AIDE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ishaan Mehta",
+    "email": "252u1r8026@example.com",
+    "studentId": "252U1R8026",
+    "department": "AIDE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ishaan Kapoor",
+    "email": "252u1r8027@example.com",
+    "studentId": "252U1R8027",
+    "department": "AIDE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ishaan Joshi",
+    "email": "252u1r8028@example.com",
+    "studentId": "252U1R8028",
+    "department": "AIDE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ishaan Menon",
+    "email": "252u1r8029@example.com",
+    "studentId": "252U1R8029",
+    "department": "AIDE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Meera Rao",
+    "email": "252u1r8030@example.com",
+    "studentId": "252U1R8030",
+    "department": "AIDE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Meera Sen",
+    "email": "252u1r8031@example.com",
+    "studentId": "252U1R8031",
+    "department": "AIDE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Meera Shah",
+    "email": "252u1r8032@example.com",
+    "studentId": "252U1R8032",
+    "department": "AIDE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Meera Patel",
+    "email": "252u1r8033@example.com",
+    "studentId": "252U1R8033",
+    "department": "AIDE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Meera Nair",
+    "email": "252u1r8034@example.com",
+    "studentId": "252U1R8034",
+    "department": "AIDE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Meera Das",
+    "email": "252u1r8035@example.com",
+    "studentId": "252U1R8035",
+    "department": "AIDE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Meera Mehta",
+    "email": "252u1r8036@example.com",
+    "studentId": "252U1R8036",
+    "department": "AIDE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Meera Kapoor",
+    "email": "252u1r8037@example.com",
+    "studentId": "252U1R8037",
+    "department": "AIDE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Meera Joshi",
+    "email": "252u1r8038@example.com",
+    "studentId": "252U1R8038",
+    "department": "AIDE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Meera Menon",
+    "email": "252u1r8039@example.com",
+    "studentId": "252U1R8039",
+    "department": "AIDE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Kabir Rao",
+    "email": "252u1r8040@example.com",
+    "studentId": "252U1R8040",
+    "department": "AIML",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Kabir Sen",
+    "email": "252u1r8041@example.com",
+    "studentId": "252U1R8041",
+    "department": "AIML",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Kabir Shah",
+    "email": "252u1r8042@example.com",
+    "studentId": "252U1R8042",
+    "department": "AIML",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Kabir Patel",
+    "email": "252u1r8043@example.com",
+    "studentId": "252U1R8043",
+    "department": "AIML",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Kabir Nair",
+    "email": "252u1r8044@example.com",
+    "studentId": "252U1R8044",
+    "department": "AIML",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Kabir Das",
+    "email": "252u1r8045@example.com",
+    "studentId": "252U1R8045",
+    "department": "AIML",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Kabir Mehta",
+    "email": "252u1r8046@example.com",
+    "studentId": "252U1R8046",
+    "department": "AIML",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Kabir Kapoor",
+    "email": "252u1r8047@example.com",
+    "studentId": "252U1R8047",
+    "department": "AIML",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Kabir Joshi",
+    "email": "252u1r8048@example.com",
+    "studentId": "252U1R8048",
+    "department": "AIML",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Kabir Menon",
+    "email": "252u1r8049@example.com",
+    "studentId": "252U1R8049",
+    "department": "AIML",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Anika Rao",
+    "email": "252u1r8050@example.com",
+    "studentId": "252U1R8050",
+    "department": "AIML",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Anika Sen",
+    "email": "252u1r8051@example.com",
+    "studentId": "252U1R8051",
+    "department": "AIML",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Anika Shah",
+    "email": "252u1r8052@example.com",
+    "studentId": "252U1R8052",
+    "department": "AIML",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Anika Patel",
+    "email": "252u1r8053@example.com",
+    "studentId": "252U1R8053",
+    "department": "AIML",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Anika Nair",
+    "email": "252u1r8054@example.com",
+    "studentId": "252U1R8054",
+    "department": "AIML",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Anika Das",
+    "email": "252u1r8055@example.com",
+    "studentId": "252U1R8055",
+    "department": "AIML",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Anika Mehta",
+    "email": "252u1r8056@example.com",
+    "studentId": "252U1R8056",
+    "department": "AIML",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Anika Kapoor",
+    "email": "252u1r8057@example.com",
+    "studentId": "252U1R8057",
+    "department": "AIML",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Anika Joshi",
+    "email": "252u1r8058@example.com",
+    "studentId": "252U1R8058",
+    "department": "AIML",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Anika Menon",
+    "email": "252u1r8059@example.com",
+    "studentId": "252U1R8059",
+    "department": "AIML",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Vivaan Rao",
+    "email": "252u1r8060@example.com",
+    "studentId": "252U1R8060",
+    "department": "AIML",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Vivaan Sen",
+    "email": "252u1r8061@example.com",
+    "studentId": "252U1R8061",
+    "department": "AIML",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Vivaan Shah",
+    "email": "252u1r8062@example.com",
+    "studentId": "252U1R8062",
+    "department": "AIML",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Vivaan Patel",
+    "email": "252u1r8063@example.com",
+    "studentId": "252U1R8063",
+    "department": "AIML",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Vivaan Nair",
+    "email": "252u1r8064@example.com",
+    "studentId": "252U1R8064",
+    "department": "AIML",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Vivaan Das",
+    "email": "252u1r8065@example.com",
+    "studentId": "252U1R8065",
+    "department": "AIML",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Vivaan Mehta",
+    "email": "252u1r8066@example.com",
+    "studentId": "252U1R8066",
+    "department": "AIML",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Vivaan Kapoor",
+    "email": "252u1r8067@example.com",
+    "studentId": "252U1R8067",
+    "department": "AIML",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Vivaan Joshi",
+    "email": "252u1r8068@example.com",
+    "studentId": "252U1R8068",
+    "department": "AIML",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Vivaan Menon",
+    "email": "252u1r8069@example.com",
+    "studentId": "252U1R8069",
+    "department": "AIML",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Nisha Rao",
+    "email": "252u1r8070@example.com",
+    "studentId": "252U1R8070",
+    "department": "AIML",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Nisha Sen",
+    "email": "252u1r8071@example.com",
+    "studentId": "252U1R8071",
+    "department": "AIML",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Nisha Shah",
+    "email": "252u1r8072@example.com",
+    "studentId": "252U1R8072",
+    "department": "AIML",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Nisha Patel",
+    "email": "252u1r8073@example.com",
+    "studentId": "252U1R8073",
+    "department": "AIML",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Nisha Nair",
+    "email": "252u1r8074@example.com",
+    "studentId": "252U1R8074",
+    "department": "AIML",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Nisha Das",
+    "email": "252u1r8075@example.com",
+    "studentId": "252U1R8075",
+    "department": "AIML",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Nisha Mehta",
+    "email": "252u1r8076@example.com",
+    "studentId": "252U1R8076",
+    "department": "AIML",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Nisha Kapoor",
+    "email": "252u1r8077@example.com",
+    "studentId": "252U1R8077",
+    "department": "AIML",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Nisha Joshi",
+    "email": "252u1r8078@example.com",
+    "studentId": "252U1R8078",
+    "department": "AIML",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Nisha Menon",
+    "email": "252u1r8079@example.com",
+    "studentId": "252U1R8079",
+    "department": "AIML",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Rohan Rao",
+    "email": "252u1r8080@example.com",
+    "studentId": "252U1R8080",
+    "department": "AIDS",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Rohan Sen",
+    "email": "252u1r8081@example.com",
+    "studentId": "252U1R8081",
+    "department": "AIDS",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Rohan Shah",
+    "email": "252u1r8082@example.com",
+    "studentId": "252U1R8082",
+    "department": "AIDS",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Rohan Patel",
+    "email": "252u1r8083@example.com",
+    "studentId": "252U1R8083",
+    "department": "AIDS",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Rohan Nair",
+    "email": "252u1r8084@example.com",
+    "studentId": "252U1R8084",
+    "department": "AIDS",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Rohan Das",
+    "email": "252u1r8085@example.com",
+    "studentId": "252U1R8085",
+    "department": "AIDS",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Rohan Mehta",
+    "email": "252u1r8086@example.com",
+    "studentId": "252U1R8086",
+    "department": "AIDS",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Rohan Kapoor",
+    "email": "252u1r8087@example.com",
+    "studentId": "252U1R8087",
+    "department": "AIDS",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Rohan Joshi",
+    "email": "252u1r8088@example.com",
+    "studentId": "252U1R8088",
+    "department": "AIDS",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Rohan Menon",
+    "email": "252u1r8089@example.com",
+    "studentId": "252U1R8089",
+    "department": "AIDS",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Tara Rao",
+    "email": "252u1r8090@example.com",
+    "studentId": "252U1R8090",
+    "department": "AIDS",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Tara Sen",
+    "email": "252u1r8091@example.com",
+    "studentId": "252U1R8091",
+    "department": "AIDS",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Tara Shah",
+    "email": "252u1r8092@example.com",
+    "studentId": "252U1R8092",
+    "department": "AIDS",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Tara Patel",
+    "email": "252u1r8093@example.com",
+    "studentId": "252U1R8093",
+    "department": "AIDS",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Tara Nair",
+    "email": "252u1r8094@example.com",
+    "studentId": "252U1R8094",
+    "department": "AIDS",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Tara Das",
+    "email": "252u1r8095@example.com",
+    "studentId": "252U1R8095",
+    "department": "AIDS",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Tara Mehta",
+    "email": "252u1r8096@example.com",
+    "studentId": "252U1R8096",
+    "department": "AIDS",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Tara Kapoor",
+    "email": "252u1r8097@example.com",
+    "studentId": "252U1R8097",
+    "department": "AIDS",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Tara Joshi",
+    "email": "252u1r8098@example.com",
+    "studentId": "252U1R8098",
+    "department": "AIDS",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Tara Menon",
+    "email": "252u1r8099@example.com",
+    "studentId": "252U1R8099",
+    "department": "AIDS",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Arjun Rao",
+    "email": "252u1r8100@example.com",
+    "studentId": "252U1R8100",
+    "department": "AIDS",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Arjun Sen",
+    "email": "252u1r8101@example.com",
+    "studentId": "252U1R8101",
+    "department": "AIDS",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Arjun Shah",
+    "email": "252u1r8102@example.com",
+    "studentId": "252U1R8102",
+    "department": "AIDS",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Arjun Patel",
+    "email": "252u1r8103@example.com",
+    "studentId": "252U1R8103",
+    "department": "AIDS",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Arjun Nair",
+    "email": "252u1r8104@example.com",
+    "studentId": "252U1R8104",
+    "department": "AIDS",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Arjun Das",
+    "email": "252u1r8105@example.com",
+    "studentId": "252U1R8105",
+    "department": "AIDS",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Arjun Mehta",
+    "email": "252u1r8106@example.com",
+    "studentId": "252U1R8106",
+    "department": "AIDS",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Arjun Kapoor",
+    "email": "252u1r8107@example.com",
+    "studentId": "252U1R8107",
+    "department": "AIDS",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Arjun Joshi",
+    "email": "252u1r8108@example.com",
+    "studentId": "252U1R8108",
+    "department": "AIDS",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Arjun Menon",
+    "email": "252u1r8109@example.com",
+    "studentId": "252U1R8109",
+    "department": "AIDS",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Leela Rao",
+    "email": "252u1r8110@example.com",
+    "studentId": "252U1R8110",
+    "department": "AIDS",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Leela Sen",
+    "email": "252u1r8111@example.com",
+    "studentId": "252U1R8111",
+    "department": "AIDS",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Leela Shah",
+    "email": "252u1r8112@example.com",
+    "studentId": "252U1R8112",
+    "department": "AIDS",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Leela Patel",
+    "email": "252u1r8113@example.com",
+    "studentId": "252U1R8113",
+    "department": "AIDS",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Leela Nair",
+    "email": "252u1r8114@example.com",
+    "studentId": "252U1R8114",
+    "department": "AIDS",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Leela Das",
+    "email": "252u1r8115@example.com",
+    "studentId": "252U1R8115",
+    "department": "AIDS",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Leela Mehta",
+    "email": "252u1r8116@example.com",
+    "studentId": "252U1R8116",
+    "department": "AIDS",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Leela Kapoor",
+    "email": "252u1r8117@example.com",
+    "studentId": "252U1R8117",
+    "department": "AIDS",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Leela Joshi",
+    "email": "252u1r8118@example.com",
+    "studentId": "252U1R8118",
+    "department": "AIDS",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Leela Menon",
+    "email": "252u1r8119@example.com",
+    "studentId": "252U1R8119",
+    "department": "AIDS",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Dev Rao",
+    "email": "252u1r8120@example.com",
+    "studentId": "252U1R8120",
+    "department": "AIQE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Dev Sen",
+    "email": "252u1r8121@example.com",
+    "studentId": "252U1R8121",
+    "department": "AIQE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Dev Shah",
+    "email": "252u1r8122@example.com",
+    "studentId": "252U1R8122",
+    "department": "AIQE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Dev Patel",
+    "email": "252u1r8123@example.com",
+    "studentId": "252U1R8123",
+    "department": "AIQE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Dev Nair",
+    "email": "252u1r8124@example.com",
+    "studentId": "252U1R8124",
+    "department": "AIQE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Dev Das",
+    "email": "252u1r8125@example.com",
+    "studentId": "252U1R8125",
+    "department": "AIQE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Dev Mehta",
+    "email": "252u1r8126@example.com",
+    "studentId": "252U1R8126",
+    "department": "AIQE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Dev Kapoor",
+    "email": "252u1r8127@example.com",
+    "studentId": "252U1R8127",
+    "department": "AIQE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Dev Joshi",
+    "email": "252u1r8128@example.com",
+    "studentId": "252U1R8128",
+    "department": "AIQE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Dev Menon",
+    "email": "252u1r8129@example.com",
+    "studentId": "252U1R8129",
+    "department": "AIQE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ira Rao",
+    "email": "252u1r8130@example.com",
+    "studentId": "252U1R8130",
+    "department": "AIQE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ira Sen",
+    "email": "252u1r8131@example.com",
+    "studentId": "252U1R8131",
+    "department": "AIQE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ira Shah",
+    "email": "252u1r8132@example.com",
+    "studentId": "252U1R8132",
+    "department": "AIQE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ira Patel",
+    "email": "252u1r8133@example.com",
+    "studentId": "252U1R8133",
+    "department": "AIQE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ira Nair",
+    "email": "252u1r8134@example.com",
+    "studentId": "252U1R8134",
+    "department": "AIQE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ira Das",
+    "email": "252u1r8135@example.com",
+    "studentId": "252U1R8135",
+    "department": "AIQE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ira Mehta",
+    "email": "252u1r8136@example.com",
+    "studentId": "252U1R8136",
+    "department": "AIQE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ira Kapoor",
+    "email": "252u1r8137@example.com",
+    "studentId": "252U1R8137",
+    "department": "AIQE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ira Joshi",
+    "email": "252u1r8138@example.com",
+    "studentId": "252U1R8138",
+    "department": "AIQE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ira Menon",
+    "email": "252u1r8139@example.com",
+    "studentId": "252U1R8139",
+    "department": "AIQE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Neel Rao",
+    "email": "252u1r8140@example.com",
+    "studentId": "252U1R8140",
+    "department": "AIQE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Neel Sen",
+    "email": "252u1r8141@example.com",
+    "studentId": "252U1R8141",
+    "department": "AIQE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Neel Shah",
+    "email": "252u1r8142@example.com",
+    "studentId": "252U1R8142",
+    "department": "AIQE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Neel Patel",
+    "email": "252u1r8143@example.com",
+    "studentId": "252U1R8143",
+    "department": "AIQE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Neel Nair",
+    "email": "252u1r8144@example.com",
+    "studentId": "252U1R8144",
+    "department": "AIQE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Neel Das",
+    "email": "252u1r8145@example.com",
+    "studentId": "252U1R8145",
+    "department": "AIQE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Neel Mehta",
+    "email": "252u1r8146@example.com",
+    "studentId": "252U1R8146",
+    "department": "AIQE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Neel Kapoor",
+    "email": "252u1r8147@example.com",
+    "studentId": "252U1R8147",
+    "department": "AIQE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Neel Joshi",
+    "email": "252u1r8148@example.com",
+    "studentId": "252U1R8148",
+    "department": "AIQE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Neel Menon",
+    "email": "252u1r8149@example.com",
+    "studentId": "252U1R8149",
+    "department": "AIQE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Maya Rao",
+    "email": "252u1r8150@example.com",
+    "studentId": "252U1R8150",
+    "department": "AIQE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Maya Sen",
+    "email": "252u1r8151@example.com",
+    "studentId": "252U1R8151",
+    "department": "AIQE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Maya Shah",
+    "email": "252u1r8152@example.com",
+    "studentId": "252U1R8152",
+    "department": "AIQE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Maya Patel",
+    "email": "252u1r8153@example.com",
+    "studentId": "252U1R8153",
+    "department": "AIQE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Maya Nair",
+    "email": "252u1r8154@example.com",
+    "studentId": "252U1R8154",
+    "department": "AIQE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Maya Das",
+    "email": "252u1r8155@example.com",
+    "studentId": "252U1R8155",
+    "department": "AIQE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Maya Mehta",
+    "email": "252u1r8156@example.com",
+    "studentId": "252U1R8156",
+    "department": "AIQE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Maya Kapoor",
+    "email": "252u1r8157@example.com",
+    "studentId": "252U1R8157",
+    "department": "AIQE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Maya Joshi",
+    "email": "252u1r8158@example.com",
+    "studentId": "252U1R8158",
+    "department": "AIQE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Maya Menon",
+    "email": "252u1r8159@example.com",
+    "studentId": "252U1R8159",
+    "department": "AIQE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ravi Rao",
+    "email": "252u1r8160@example.com",
+    "studentId": "252U1R8160",
+    "department": "AIAGA",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ravi Sen",
+    "email": "252u1r8161@example.com",
+    "studentId": "252U1R8161",
+    "department": "AIAGA",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ravi Shah",
+    "email": "252u1r8162@example.com",
+    "studentId": "252U1R8162",
+    "department": "AIAGA",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ravi Patel",
+    "email": "252u1r8163@example.com",
+    "studentId": "252U1R8163",
+    "department": "AIAGA",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ravi Nair",
+    "email": "252u1r8164@example.com",
+    "studentId": "252U1R8164",
+    "department": "AIAGA",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ravi Das",
+    "email": "252u1r8165@example.com",
+    "studentId": "252U1R8165",
+    "department": "AIAGA",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ravi Mehta",
+    "email": "252u1r8166@example.com",
+    "studentId": "252U1R8166",
+    "department": "AIAGA",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ravi Kapoor",
+    "email": "252u1r8167@example.com",
+    "studentId": "252U1R8167",
+    "department": "AIAGA",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ravi Joshi",
+    "email": "252u1r8168@example.com",
+    "studentId": "252U1R8168",
+    "department": "AIAGA",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Ravi Menon",
+    "email": "252u1r8169@example.com",
+    "studentId": "252U1R8169",
+    "department": "AIAGA",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Sana Rao",
+    "email": "252u1r8170@example.com",
+    "studentId": "252U1R8170",
+    "department": "AIAGA",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Sana Sen",
+    "email": "252u1r8171@example.com",
+    "studentId": "252U1R8171",
+    "department": "AIAGA",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Sana Shah",
+    "email": "252u1r8172@example.com",
+    "studentId": "252U1R8172",
+    "department": "AIAGA",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Sana Patel",
+    "email": "252u1r8173@example.com",
+    "studentId": "252U1R8173",
+    "department": "AIAGA",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Sana Nair",
+    "email": "252u1r8174@example.com",
+    "studentId": "252U1R8174",
+    "department": "AIAGA",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Sana Das",
+    "email": "252u1r8175@example.com",
+    "studentId": "252U1R8175",
+    "department": "AIAGA",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Sana Mehta",
+    "email": "252u1r8176@example.com",
+    "studentId": "252U1R8176",
+    "department": "AIAGA",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Sana Kapoor",
+    "email": "252u1r8177@example.com",
+    "studentId": "252U1R8177",
+    "department": "AIAGA",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Sana Joshi",
+    "email": "252u1r8178@example.com",
+    "studentId": "252U1R8178",
+    "department": "AIAGA",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Sana Menon",
+    "email": "252u1r8179@example.com",
+    "studentId": "252U1R8179",
+    "department": "AIAGA",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Aditya Rao",
+    "email": "252u1r8180@example.com",
+    "studentId": "252U1R8180",
+    "department": "AIAGA",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Aditya Sen",
+    "email": "252u1r8181@example.com",
+    "studentId": "252U1R8181",
+    "department": "AIAGA",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Aditya Shah",
+    "email": "252u1r8182@example.com",
+    "studentId": "252U1R8182",
+    "department": "AIAGA",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Aditya Patel",
+    "email": "252u1r8183@example.com",
+    "studentId": "252U1R8183",
+    "department": "AIAGA",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Aditya Nair",
+    "email": "252u1r8184@example.com",
+    "studentId": "252U1R8184",
+    "department": "AIAGA",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Aditya Das",
+    "email": "252u1r8185@example.com",
+    "studentId": "252U1R8185",
+    "department": "AIAGA",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Aditya Mehta",
+    "email": "252u1r8186@example.com",
+    "studentId": "252U1R8186",
+    "department": "AIAGA",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Aditya Kapoor",
+    "email": "252u1r8187@example.com",
+    "studentId": "252U1R8187",
+    "department": "AIAGA",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Aditya Joshi",
+    "email": "252u1r8188@example.com",
+    "studentId": "252U1R8188",
+    "department": "AIAGA",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Aditya Menon",
+    "email": "252u1r8189@example.com",
+    "studentId": "252U1R8189",
+    "department": "AIAGA",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Pooja Rao",
+    "email": "252u1r8190@example.com",
+    "studentId": "252U1R8190",
+    "department": "AIAGA",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Pooja Sen",
+    "email": "252u1r8191@example.com",
+    "studentId": "252U1R8191",
+    "department": "AIAGA",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Pooja Shah",
+    "email": "252u1r8192@example.com",
+    "studentId": "252U1R8192",
+    "department": "AIAGA",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Pooja Patel",
+    "email": "252u1r8193@example.com",
+    "studentId": "252U1R8193",
+    "department": "AIAGA",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Pooja Nair",
+    "email": "252u1r8194@example.com",
+    "studentId": "252U1R8194",
+    "department": "AIAGA",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Pooja Das",
+    "email": "252u1r8195@example.com",
+    "studentId": "252U1R8195",
+    "department": "AIAGA",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Pooja Mehta",
+    "email": "252u1r8196@example.com",
+    "studentId": "252U1R8196",
+    "department": "AIAGA",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Pooja Kapoor",
+    "email": "252u1r8197@example.com",
+    "studentId": "252U1R8197",
+    "department": "AIAGA",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Pooja Joshi",
+    "email": "252u1r8198@example.com",
+    "studentId": "252U1R8198",
+    "department": "AIAGA",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Pooja Menon",
+    "email": "252u1r8199@example.com",
+    "studentId": "252U1R8199",
+    "department": "AIAGA",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Kiran Rao",
+    "email": "252u1r8200@example.com",
+    "studentId": "252U1R8200",
+    "department": "CSE CORE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Kiran Sen",
+    "email": "252u1r8201@example.com",
+    "studentId": "252U1R8201",
+    "department": "CSE CORE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Kiran Shah",
+    "email": "252u1r8202@example.com",
+    "studentId": "252U1R8202",
+    "department": "CSE CORE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Kiran Patel",
+    "email": "252u1r8203@example.com",
+    "studentId": "252U1R8203",
+    "department": "CSE CORE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Kiran Nair",
+    "email": "252u1r8204@example.com",
+    "studentId": "252U1R8204",
+    "department": "CSE CORE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Kiran Das",
+    "email": "252u1r8205@example.com",
+    "studentId": "252U1R8205",
+    "department": "CSE CORE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Kiran Mehta",
+    "email": "252u1r8206@example.com",
+    "studentId": "252U1R8206",
+    "department": "CSE CORE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Kiran Kapoor",
+    "email": "252u1r8207@example.com",
+    "studentId": "252U1R8207",
+    "department": "CSE CORE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Kiran Joshi",
+    "email": "252u1r8208@example.com",
+    "studentId": "252U1R8208",
+    "department": "CSE CORE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Kiran Menon",
+    "email": "252u1r8209@example.com",
+    "studentId": "252U1R8209",
+    "department": "CSE CORE",
+    "year": 1,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Riya Rao",
+    "email": "252u1r8210@example.com",
+    "studentId": "252U1R8210",
+    "department": "CSE CORE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Riya Sen",
+    "email": "252u1r8211@example.com",
+    "studentId": "252U1R8211",
+    "department": "CSE CORE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Riya Shah",
+    "email": "252u1r8212@example.com",
+    "studentId": "252U1R8212",
+    "department": "CSE CORE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Riya Patel",
+    "email": "252u1r8213@example.com",
+    "studentId": "252U1R8213",
+    "department": "CSE CORE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Riya Nair",
+    "email": "252u1r8214@example.com",
+    "studentId": "252U1R8214",
+    "department": "CSE CORE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Riya Das",
+    "email": "252u1r8215@example.com",
+    "studentId": "252U1R8215",
+    "department": "CSE CORE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Riya Mehta",
+    "email": "252u1r8216@example.com",
+    "studentId": "252U1R8216",
+    "department": "CSE CORE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Riya Kapoor",
+    "email": "252u1r8217@example.com",
+    "studentId": "252U1R8217",
+    "department": "CSE CORE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Riya Joshi",
+    "email": "252u1r8218@example.com",
+    "studentId": "252U1R8218",
+    "department": "CSE CORE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Riya Menon",
+    "email": "252u1r8219@example.com",
+    "studentId": "252U1R8219",
+    "department": "CSE CORE",
+    "year": 2,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Veer Rao",
+    "email": "252u1r8220@example.com",
+    "studentId": "252U1R8220",
+    "department": "CSE CORE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Veer Sen",
+    "email": "252u1r8221@example.com",
+    "studentId": "252U1R8221",
+    "department": "CSE CORE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Veer Shah",
+    "email": "252u1r8222@example.com",
+    "studentId": "252U1R8222",
+    "department": "CSE CORE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Veer Patel",
+    "email": "252u1r8223@example.com",
+    "studentId": "252U1R8223",
+    "department": "CSE CORE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Veer Nair",
+    "email": "252u1r8224@example.com",
+    "studentId": "252U1R8224",
+    "department": "CSE CORE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Veer Das",
+    "email": "252u1r8225@example.com",
+    "studentId": "252U1R8225",
+    "department": "CSE CORE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Veer Mehta",
+    "email": "252u1r8226@example.com",
+    "studentId": "252U1R8226",
+    "department": "CSE CORE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Veer Kapoor",
+    "email": "252u1r8227@example.com",
+    "studentId": "252U1R8227",
+    "department": "CSE CORE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Veer Joshi",
+    "email": "252u1r8228@example.com",
+    "studentId": "252U1R8228",
+    "department": "CSE CORE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Veer Menon",
+    "email": "252u1r8229@example.com",
+    "studentId": "252U1R8229",
+    "department": "CSE CORE",
+    "year": 3,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Anaya Rao",
+    "email": "252u1r8230@example.com",
+    "studentId": "252U1R8230",
+    "department": "CSE CORE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Anaya Sen",
+    "email": "252u1r8231@example.com",
+    "studentId": "252U1R8231",
+    "department": "CSE CORE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Anaya Shah",
+    "email": "252u1r8232@example.com",
+    "studentId": "252U1R8232",
+    "department": "CSE CORE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Anaya Patel",
+    "email": "252u1r8233@example.com",
+    "studentId": "252U1R8233",
+    "department": "CSE CORE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Anaya Nair",
+    "email": "252u1r8234@example.com",
+    "studentId": "252U1R8234",
+    "department": "CSE CORE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Anaya Das",
+    "email": "252u1r8235@example.com",
+    "studentId": "252U1R8235",
+    "department": "CSE CORE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Anaya Mehta",
+    "email": "252u1r8236@example.com",
+    "studentId": "252U1R8236",
+    "department": "CSE CORE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Anaya Kapoor",
+    "email": "252u1r8237@example.com",
+    "studentId": "252U1R8237",
+    "department": "CSE CORE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Anaya Joshi",
+    "email": "252u1r8238@example.com",
+    "studentId": "252U1R8238",
+    "department": "CSE CORE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  },
+  {
+    "name": "Anaya Menon",
+    "email": "252u1r8239@example.com",
+    "studentId": "252U1R8239",
+    "department": "CSE CORE",
+    "year": 4,
+    "phone": "",
+    "role": "student"
+  }
+]

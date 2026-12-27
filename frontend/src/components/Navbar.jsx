@@ -1,5 +1,5 @@
-import { Menu, LogOut, GraduationCap } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Menu, GraduationCap } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 // Compute 2-letter initials from user name
@@ -10,13 +10,7 @@ const getInitials = (name = "CC") => {
 };
 
 const Navbar = ({ title, onMenuClick, publicMode = false }) => {
-  const { user, isAuthenticated, logout } = useAuth();
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-    logout();
-    navigate("/login");
-  };
+  const { user, isAuthenticated } = useAuth();
 
   if (publicMode) {
     return (
@@ -98,15 +92,7 @@ const Navbar = ({ title, onMenuClick, publicMode = false }) => {
           {getInitials(user?.name)}
         </div>
 
-        <button
-          type="button"
-          onClick={handleLogout}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
-          title="Logout"
-        >
-          <LogOut className="h-4 w-4" />
-          <span className="hidden sm:inline">Logout</span>
-        </button>
+
       </div>
     </header>
   );

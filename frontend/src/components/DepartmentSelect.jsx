@@ -14,7 +14,7 @@ export default function DepartmentSelect({ value, onChange, all = false, ...prop
     <select {...props} value={normalized || value || ""} onChange={onChange}>
       <option value="">{all ? "All departments" : "Select department"}</option>
       {value && !normalized && <option value={value} disabled>Current: {value}</option>}
-      {departments.map(({ name, code }) => <option key={name} value={name}>{name}{code ? ` (${code})` : ""}</option>)}
+      {departments.map(({ name }) => <option key={name} value={name}>{name}</option>)}
     </select>
   );
 }

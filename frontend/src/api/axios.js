@@ -51,8 +51,12 @@ export const getApiErrorMessage = (error) => {
 
 // Handle expired/deleted sessions globally when a token was already attached
 api.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    if (response.data?.warning) window.dispatchEvent(new CustomEvent("cc:activity-warning", { detail: response.data.warning }));
+    return response;
+  },
   (error) => {
+    if (error.response?.data?.warning) window.dispatchEvent(new CustomEvent("cc:activity-warning", { detail: error.response.data.warning }));
     const status = error.response?.status;
     const hasToken = Boolean(sessionStorage.getItem(TOKEN_STORAGE_KEY));
     const requestUrl = error.config?.url || "";

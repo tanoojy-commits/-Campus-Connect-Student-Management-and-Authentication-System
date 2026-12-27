@@ -34,6 +34,9 @@ export default function AdminDashboard() {
         )}
       </div>
       <Link to="/admin/leaves" className="text-sm font-semibold text-[#2563EB]">Review leave requests</Link>
+      {stats.unrecognizedDepartmentCount > 0 && <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+        {stats.unrecognizedDepartmentCount} student records have departments outside the current list. Review them in Students.
+      </p>}
       <section className="overflow-hidden rounded-lg border border-[#E2E8F0] bg-white">
         <div className="border-b border-[#E2E8F0] p-5">
           <h3 className="font-semibold text-[#14243E]">Students by department and year</h3>
