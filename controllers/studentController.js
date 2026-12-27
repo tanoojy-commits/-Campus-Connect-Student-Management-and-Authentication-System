@@ -30,7 +30,6 @@ const ALLOWED_UPDATE_FIELDS = ["name", "department", "year", "phone"];
 const ALLOWED_ROLES = ["student", "admin"];
 const DEFAULT_PAGE = 1;
 const DEFAULT_LIMIT = 10;
-const MAX_LIMIT = 50;
 
 // Helper: pick and validate the four editable fields (name, department, year, phone)
 const buildStudentUpdates = (body) => {
@@ -418,39 +417,40 @@ const getAllStudents = async (req, res, next) => {
       sortOption = { [fieldName]: isDescending ? -1 : 1 };
     }
 
-    // Pagination with default page size and maximum limit enforcement
+    // Return every matching record when pagination is disabled.
+    const all = req.query.all === "true";
     const page =
-      req.query.page !== undefined && req.query.page !== ""
+      !all && req.query.page !== undefined && req.query.page !== ""
         ? Number(req.query.page)
         : DEFAULT_PAGE;
     const limit =
-      req.query.limit !== undefined && req.query.limit !== ""
+      !all && req.query.limit !== undefined && req.query.limit !== ""
         ? Number(req.query.limit)
         : DEFAULT_LIMIT;
 
-    if (!Number.isInteger(page) || page < 1) {
+    if (!Number.isSafeInteger(page) || page < 1) {
       return res.status(400).json({
         success: false,
         message: "Invalid page query parameter (must be a positive integer)",
       });
     }
 
-    if (!Number.isInteger(limit) || limit < 1 || limit > MAX_LIMIT) {
+    if (!Number.isSafeInteger(limit) || limit < 1) {
       return res.status(400).json({
         success: false,
-        message: `Invalid limit query parameter (must be an integer between 1 and ${MAX_LIMIT})`,
+        message: "Invalid limit query parameter (must be a positive integer)",
       });
     }
 
     const totalRecords = await Student.countDocuments(filter);
-    const totalPages = totalRecords === 0 ? 0 : Math.ceil(totalRecords / limit);
-    const skip = (page - 1) * limit;
-
-    const students = await Student.find(filter)
+    const totalPages = totalRecords === 0 ? 0 : all ? 1 : Math.ceil(totalRecords / limit);
+    const query = Student.find(filter)
       .select("-password")
-      .sort(sortOption)
-      .skip(skip)
-      .limit(limit);
+      .sort(sortOption);
+    if (!all) {
+      query.skip((page - 1) * limit).limit(limit);
+    }
+    const students = await query;
 
     return res.status(200).json({
       success: true,
@@ -460,7 +460,7 @@ const getAllStudents = async (req, res, next) => {
         currentPage: page,
         totalPages,
         totalRecords,
-        limit,
+        limit: all ? students.length : limit,
         hasNextPage: totalPages > 0 && page < totalPages,
         hasPreviousPage: totalPages > 0 && page > 1,
       },
