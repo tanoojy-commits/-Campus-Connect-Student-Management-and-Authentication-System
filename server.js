@@ -10,8 +10,9 @@ const studentRoutes = require("./routes/studentRoutes");
 const attendanceRoutes = require("./routes/attendanceRoutes");
 const announcementRoutes = require("./routes/announcementRoutes");
 const leaveRoutes = require("./routes/leaveRoutes");
-const assessmentRoutes = require("./routes/assessmentRoutes");
 const activityLogRoutes = require("./routes/activityLogRoutes");
+const timetableRoutes = require("./routes/timetableRoutes");
+const Timetable = require("./models/Timetable");
 const errorHandler = require("./middlewares/errorHandler");
 
 const app = express();
@@ -55,8 +56,8 @@ app.use("/api/students", studentRoutes);
 app.use("/api/attendance", attendanceRoutes);
 app.use("/api/announcements", announcementRoutes);
 app.use("/api/leaves", leaveRoutes);
-app.use("/api/assessments", assessmentRoutes);
 app.use("/api/activity-logs", activityLogRoutes);
+app.use("/api/timetables", timetableRoutes);
 
 // 404 handler for unknown API routes (keeps API errors strictly JSON)
 app.use("/api", (_req, res) => {
@@ -98,7 +99,12 @@ app.use(errorHandler);
 // Connect to MongoDB Atlas FIRST, then start the HTTP server
 const startServer = async () => {
   try {
+    // The existing HTTP controllers still use the former combined student
+    // document. Do not write that format into the new collections.
+    throw new Error("The HTTP controllers have not yet been converted to the new collection schemas.");
     await connectDB();
+    await Timetable.createCollection();
+    await Timetable.createIndexes();
 
     const server = app.listen(PORT, () => {
       console.log(`CampusConnect server running on port ${PORT}`);
@@ -109,7 +115,7 @@ const startServer = async () => {
       process.exit(1);
     });
   } catch (error) {
-    console.error("MongoDB connection error:", error.message);
+    console.error("Startup failed:", error.message);
     process.exit(1);
   }
 };

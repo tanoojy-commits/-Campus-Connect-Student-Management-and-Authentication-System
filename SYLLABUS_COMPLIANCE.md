@@ -59,25 +59,11 @@ No restricted technologies are installed or used (no TypeScript, React/Next.js b
 
 # Attendance and announcements
 
-## Assessment and activity-log additions
+## Collection initialization
 
-| Module | Application |
-| --- | --- |
-| 1 | Express route files and shared JavaScript configuration |
-| 2 | SQLite is not used |
-| 3 | Assessment and activity-log REST endpoints and validation |
-| 4 | Existing account and authentication integration |
-| 5 | Existing middleware and centralized error handling |
-| 6 | Asynchronous database operations with async/await |
-| 7 | Streams are not used |
-| 8 | Mongoose models for assessments and activity logs |
-| 9 | Assessment CRUD, filtering and activity-log queries |
-| 10 | Existing role-based route conventions and restricted data access |
-
-The exact syllabus handout was not available. This mapping follows the module
-names in the report above. React, Vite, Tailwind and browser rendering tests
-are frontend tools outside the backend syllabus. The read-only import checker
-uses Node.js file handling in Module 6.
+Module 1 covers the Node.js initializer. Module 6 covers asynchronous operations
+and local JSON checks. Modules 8 and 9 cover Mongoose schemas, collection creation
+and indexes. The exact course handout was not available for comparison.
 
 The new modules use Express routes, Mongoose schemas, CRUD operations,
 query filters, timestamps, validation and async error handling. Attendance

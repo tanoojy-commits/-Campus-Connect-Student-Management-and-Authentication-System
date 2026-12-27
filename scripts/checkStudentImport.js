@@ -1,49 +1,27 @@
-// Read-only checks. This script never imports or changes records.
+// Validate the local templates without connecting to MongoDB.
 const fs = require("node:fs");
 const path = require("node:path");
 const mongoose = require("mongoose");
-const { normalizeDepartment, departments } = require("../utils/departments");
-const { isValidEmail, isValidYear } = require("../utils/validators");
-
-async function check() {
-  const file = path.join(__dirname, "..", "database-import", "students.profiles.json");
-  const rows = JSON.parse(fs.readFileSync(file, "utf8"));
-  const ids = new Set();
-  const emails = new Set();
-  const groups = new Map();
-  let errors = 0;
-  for (const row of rows) {
-    const email = String(row.email || "").toLowerCase();
-    const department = normalizeDepartment(row.department);
-    if (!row.name || !isValidEmail(email) || !row.studentId || !department || !isValidYear(row.year)
-      || row.role !== "student" || ids.has(row.studentId) || emails.has(email)) errors++;
-    ids.add(row.studentId);
-    emails.add(email);
-    const key = department + ":" + row.year;
-    groups.set(key, (groups.get(key) || 0) + 1);
-  }
-  for (const { name } of departments) {
-    for (let year = 1; year <= 4; year++) if (groups.get(name + ":" + year) !== 10) errors++;
-  }
-  if (rows.length !== 240) errors++;
-  console.log("Profiles:", rows.length, "Local validation errors:", errors);
-  if (errors) { process.exitCode = 1; return; }
-  if (process.argv.includes("--database")) {
-    require("dotenv").config({ quiet: true });
-    if (!process.env.MONGODB_URL) throw new Error("MONGODB_URL is missing");
-    try {
-      await mongoose.connect(process.env.MONGODB_URL, { autoIndex: false, autoCreate: false });
-      const count = await mongoose.connection.collection("students").countDocuments({
-        $or: [{ studentId: { $in: [...ids] } }, { email: { $in: [...emails] } }],
-      });
-      console.log("Existing matching database records:", count);
-      if (count) process.exitCode = 1;
-    } finally { await mongoose.disconnect(); }
-  }
-  console.log("No records were imported. Profiles do not contain passwords.");
+const { departments } = require("../utils/departments");
+const dir = path.join(__dirname, "..", "database-import");
+const users = JSON.parse(fs.readFileSync(path.join(dir, "users.template.json"), "utf8"));
+const students = JSON.parse(fs.readFileSync(path.join(dir, "students.template.json"), "utf8"));
+const userIds = new Set(users.map(row => row._id));
+const emails = new Set(users.map(row => row.email.toLowerCase()));
+const studentIds = new Set(students.map(row => row.studentId));
+const linkedUsers = new Set(students.map(row => row.userId));
+const errors = [];
+if (users.length !== 240 || students.length !== 240 || userIds.size !== 240
+  || emails.size !== 240 || studentIds.size !== 240 || linkedUsers.size !== 240) errors.push("Duplicate or missing records.");
+for (const row of students) {
+  if (!mongoose.isValidObjectId(row._id) || !userIds.has(row.userId)) errors.push("Invalid reference.");
 }
-
-check().catch((error) => {
-  console.error("Unable to complete read-only import checks.", error.name, error.code || "");
-  process.exitCode = 1;
-});
+for (const { name } of departments) {
+  for (let year = 1; year <= 4; year++) {
+    if (students.filter(row => row.department === name && row.year === year).length !== 10) errors.push("Incorrect group count.");
+  }
+}
+for (let n = 8000; n <= 8239; n++) if (!studentIds.has("252U1R" + n)) errors.push("Missing registration number.");
+console.log("Users:", users.length, "Students:", students.length, "Template errors:", errors.length);
+console.log("Templates omit passwords and are not ready for import.");
+if (errors.length) process.exitCode = 1;

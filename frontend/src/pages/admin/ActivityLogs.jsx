@@ -28,7 +28,7 @@ export default function ActivityLogs() {
       <label>Date<input className={input} type="date" value={form.date} onChange={e => setForm({ ...form, date: e.target.value })} /></label>
       <label>Search<input className={input} value={form.search} maxLength={160} onChange={e => setForm({ ...form, search: e.target.value })} placeholder="Action, module or description" /></label>
       <label>Action<select className={input} value={form.action} onChange={e => setForm({ ...form, action: e.target.value })}><option value="">All actions</option>{["register", "create", "update", "delete", "submit", "cancel", "approve", "reject", "publish", "password"].map(v => <option key={v}>{v}</option>)}</select></label>
-      <label>Module<select className={input} value={form.module} onChange={e => setForm({ ...form, module: e.target.value })}><option value="">All modules</option>{["students", "attendance", "leaves", "announcements", "assessments"].map(v => <option key={v}>{v}</option>)}</select></label>
+      <label>Module<select className={input} value={form.module} onChange={e => setForm({ ...form, module: e.target.value })}><option value="">All modules</option>{["students", "attendance", "leaves", "announcements", "accounts", "timetable"].map(v => <option key={v}>{v}</option>)}</select></label>
       <label>Student MongoDB ID<input className={input} value={form.student} onChange={e => setForm({ ...form, student: e.target.value.trim() })} /></label>
       <button className="rounded-lg bg-blue-700 px-4 py-2 text-white">Apply filters</button>
       <button type="button" onClick={() => { setForm(initial); setFilters({ ...initial }); setPage(1); }} className="rounded-lg border px-4 py-2">Reset</button>

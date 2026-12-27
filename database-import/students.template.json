@@ -1,0 +1,1922 @@
+[
+  {
+    "_id": "6b3103168205d304449d9a42",
+    "userId": "6b3103168205d304449d9a41",
+    "studentId": "252U1R8000",
+    "department": "AIDE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a44",
+    "userId": "6b3103168205d304449d9a43",
+    "studentId": "252U1R8001",
+    "department": "AIDE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a46",
+    "userId": "6b3103168205d304449d9a45",
+    "studentId": "252U1R8002",
+    "department": "AIDE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a48",
+    "userId": "6b3103168205d304449d9a47",
+    "studentId": "252U1R8003",
+    "department": "AIDE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a4a",
+    "userId": "6b3103168205d304449d9a49",
+    "studentId": "252U1R8004",
+    "department": "AIDE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a4c",
+    "userId": "6b3103168205d304449d9a4b",
+    "studentId": "252U1R8005",
+    "department": "AIDE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a4e",
+    "userId": "6b3103168205d304449d9a4d",
+    "studentId": "252U1R8006",
+    "department": "AIDE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a50",
+    "userId": "6b3103168205d304449d9a4f",
+    "studentId": "252U1R8007",
+    "department": "AIDE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a52",
+    "userId": "6b3103168205d304449d9a51",
+    "studentId": "252U1R8008",
+    "department": "AIDE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a54",
+    "userId": "6b3103168205d304449d9a53",
+    "studentId": "252U1R8009",
+    "department": "AIDE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a56",
+    "userId": "6b3103168205d304449d9a55",
+    "studentId": "252U1R8010",
+    "department": "AIDE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a58",
+    "userId": "6b3103168205d304449d9a57",
+    "studentId": "252U1R8011",
+    "department": "AIDE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a5a",
+    "userId": "6b3103168205d304449d9a59",
+    "studentId": "252U1R8012",
+    "department": "AIDE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a5c",
+    "userId": "6b3103168205d304449d9a5b",
+    "studentId": "252U1R8013",
+    "department": "AIDE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a5e",
+    "userId": "6b3103168205d304449d9a5d",
+    "studentId": "252U1R8014",
+    "department": "AIDE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a60",
+    "userId": "6b3103168205d304449d9a5f",
+    "studentId": "252U1R8015",
+    "department": "AIDE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a62",
+    "userId": "6b3103168205d304449d9a61",
+    "studentId": "252U1R8016",
+    "department": "AIDE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a64",
+    "userId": "6b3103168205d304449d9a63",
+    "studentId": "252U1R8017",
+    "department": "AIDE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a66",
+    "userId": "6b3103168205d304449d9a65",
+    "studentId": "252U1R8018",
+    "department": "AIDE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a68",
+    "userId": "6b3103168205d304449d9a67",
+    "studentId": "252U1R8019",
+    "department": "AIDE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a6a",
+    "userId": "6b3103168205d304449d9a69",
+    "studentId": "252U1R8020",
+    "department": "AIDE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a6c",
+    "userId": "6b3103168205d304449d9a6b",
+    "studentId": "252U1R8021",
+    "department": "AIDE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a6e",
+    "userId": "6b3103168205d304449d9a6d",
+    "studentId": "252U1R8022",
+    "department": "AIDE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a70",
+    "userId": "6b3103168205d304449d9a6f",
+    "studentId": "252U1R8023",
+    "department": "AIDE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a72",
+    "userId": "6b3103168205d304449d9a71",
+    "studentId": "252U1R8024",
+    "department": "AIDE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a74",
+    "userId": "6b3103168205d304449d9a73",
+    "studentId": "252U1R8025",
+    "department": "AIDE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a76",
+    "userId": "6b3103168205d304449d9a75",
+    "studentId": "252U1R8026",
+    "department": "AIDE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a78",
+    "userId": "6b3103168205d304449d9a77",
+    "studentId": "252U1R8027",
+    "department": "AIDE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a7a",
+    "userId": "6b3103168205d304449d9a79",
+    "studentId": "252U1R8028",
+    "department": "AIDE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a7c",
+    "userId": "6b3103168205d304449d9a7b",
+    "studentId": "252U1R8029",
+    "department": "AIDE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a7e",
+    "userId": "6b3103168205d304449d9a7d",
+    "studentId": "252U1R8030",
+    "department": "AIDE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a80",
+    "userId": "6b3103168205d304449d9a7f",
+    "studentId": "252U1R8031",
+    "department": "AIDE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a82",
+    "userId": "6b3103168205d304449d9a81",
+    "studentId": "252U1R8032",
+    "department": "AIDE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a84",
+    "userId": "6b3103168205d304449d9a83",
+    "studentId": "252U1R8033",
+    "department": "AIDE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a86",
+    "userId": "6b3103168205d304449d9a85",
+    "studentId": "252U1R8034",
+    "department": "AIDE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a88",
+    "userId": "6b3103168205d304449d9a87",
+    "studentId": "252U1R8035",
+    "department": "AIDE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a8a",
+    "userId": "6b3103168205d304449d9a89",
+    "studentId": "252U1R8036",
+    "department": "AIDE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a8c",
+    "userId": "6b3103168205d304449d9a8b",
+    "studentId": "252U1R8037",
+    "department": "AIDE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a8e",
+    "userId": "6b3103168205d304449d9a8d",
+    "studentId": "252U1R8038",
+    "department": "AIDE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a90",
+    "userId": "6b3103168205d304449d9a8f",
+    "studentId": "252U1R8039",
+    "department": "AIDE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a92",
+    "userId": "6b3103168205d304449d9a91",
+    "studentId": "252U1R8040",
+    "department": "AIML",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a94",
+    "userId": "6b3103168205d304449d9a93",
+    "studentId": "252U1R8041",
+    "department": "AIML",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a96",
+    "userId": "6b3103168205d304449d9a95",
+    "studentId": "252U1R8042",
+    "department": "AIML",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a98",
+    "userId": "6b3103168205d304449d9a97",
+    "studentId": "252U1R8043",
+    "department": "AIML",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a9a",
+    "userId": "6b3103168205d304449d9a99",
+    "studentId": "252U1R8044",
+    "department": "AIML",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a9c",
+    "userId": "6b3103168205d304449d9a9b",
+    "studentId": "252U1R8045",
+    "department": "AIML",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9a9e",
+    "userId": "6b3103168205d304449d9a9d",
+    "studentId": "252U1R8046",
+    "department": "AIML",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9aa0",
+    "userId": "6b3103168205d304449d9a9f",
+    "studentId": "252U1R8047",
+    "department": "AIML",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9aa2",
+    "userId": "6b3103168205d304449d9aa1",
+    "studentId": "252U1R8048",
+    "department": "AIML",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9aa4",
+    "userId": "6b3103168205d304449d9aa3",
+    "studentId": "252U1R8049",
+    "department": "AIML",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9aa6",
+    "userId": "6b3103168205d304449d9aa5",
+    "studentId": "252U1R8050",
+    "department": "AIML",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9aa8",
+    "userId": "6b3103168205d304449d9aa7",
+    "studentId": "252U1R8051",
+    "department": "AIML",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9aaa",
+    "userId": "6b3103168205d304449d9aa9",
+    "studentId": "252U1R8052",
+    "department": "AIML",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9aac",
+    "userId": "6b3103168205d304449d9aab",
+    "studentId": "252U1R8053",
+    "department": "AIML",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9aae",
+    "userId": "6b3103168205d304449d9aad",
+    "studentId": "252U1R8054",
+    "department": "AIML",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9ab0",
+    "userId": "6b3103168205d304449d9aaf",
+    "studentId": "252U1R8055",
+    "department": "AIML",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9ab2",
+    "userId": "6b3103168205d304449d9ab1",
+    "studentId": "252U1R8056",
+    "department": "AIML",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9ab4",
+    "userId": "6b3103168205d304449d9ab3",
+    "studentId": "252U1R8057",
+    "department": "AIML",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9ab6",
+    "userId": "6b3103168205d304449d9ab5",
+    "studentId": "252U1R8058",
+    "department": "AIML",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9ab8",
+    "userId": "6b3103168205d304449d9ab7",
+    "studentId": "252U1R8059",
+    "department": "AIML",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9aba",
+    "userId": "6b3103168205d304449d9ab9",
+    "studentId": "252U1R8060",
+    "department": "AIML",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9abc",
+    "userId": "6b3103168205d304449d9abb",
+    "studentId": "252U1R8061",
+    "department": "AIML",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9abe",
+    "userId": "6b3103168205d304449d9abd",
+    "studentId": "252U1R8062",
+    "department": "AIML",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9ac0",
+    "userId": "6b3103168205d304449d9abf",
+    "studentId": "252U1R8063",
+    "department": "AIML",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9ac2",
+    "userId": "6b3103168205d304449d9ac1",
+    "studentId": "252U1R8064",
+    "department": "AIML",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9ac4",
+    "userId": "6b3103168205d304449d9ac3",
+    "studentId": "252U1R8065",
+    "department": "AIML",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9ac6",
+    "userId": "6b3103168205d304449d9ac5",
+    "studentId": "252U1R8066",
+    "department": "AIML",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9ac8",
+    "userId": "6b3103168205d304449d9ac7",
+    "studentId": "252U1R8067",
+    "department": "AIML",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9aca",
+    "userId": "6b3103168205d304449d9ac9",
+    "studentId": "252U1R8068",
+    "department": "AIML",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9acc",
+    "userId": "6b3103168205d304449d9acb",
+    "studentId": "252U1R8069",
+    "department": "AIML",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9ace",
+    "userId": "6b3103168205d304449d9acd",
+    "studentId": "252U1R8070",
+    "department": "AIML",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9ad0",
+    "userId": "6b3103168205d304449d9acf",
+    "studentId": "252U1R8071",
+    "department": "AIML",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9ad2",
+    "userId": "6b3103168205d304449d9ad1",
+    "studentId": "252U1R8072",
+    "department": "AIML",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9ad4",
+    "userId": "6b3103168205d304449d9ad3",
+    "studentId": "252U1R8073",
+    "department": "AIML",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9ad6",
+    "userId": "6b3103168205d304449d9ad5",
+    "studentId": "252U1R8074",
+    "department": "AIML",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9ad8",
+    "userId": "6b3103168205d304449d9ad7",
+    "studentId": "252U1R8075",
+    "department": "AIML",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9ada",
+    "userId": "6b3103168205d304449d9ad9",
+    "studentId": "252U1R8076",
+    "department": "AIML",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9adc",
+    "userId": "6b3103168205d304449d9adb",
+    "studentId": "252U1R8077",
+    "department": "AIML",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9ade",
+    "userId": "6b3103168205d304449d9add",
+    "studentId": "252U1R8078",
+    "department": "AIML",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9ae0",
+    "userId": "6b3103168205d304449d9adf",
+    "studentId": "252U1R8079",
+    "department": "AIML",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9ae2",
+    "userId": "6b3103168205d304449d9ae1",
+    "studentId": "252U1R8080",
+    "department": "AIDS",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9ae4",
+    "userId": "6b3103168205d304449d9ae3",
+    "studentId": "252U1R8081",
+    "department": "AIDS",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9ae6",
+    "userId": "6b3103168205d304449d9ae5",
+    "studentId": "252U1R8082",
+    "department": "AIDS",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9ae8",
+    "userId": "6b3103168205d304449d9ae7",
+    "studentId": "252U1R8083",
+    "department": "AIDS",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9aea",
+    "userId": "6b3103168205d304449d9ae9",
+    "studentId": "252U1R8084",
+    "department": "AIDS",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9aec",
+    "userId": "6b3103168205d304449d9aeb",
+    "studentId": "252U1R8085",
+    "department": "AIDS",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9aee",
+    "userId": "6b3103168205d304449d9aed",
+    "studentId": "252U1R8086",
+    "department": "AIDS",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9af0",
+    "userId": "6b3103168205d304449d9aef",
+    "studentId": "252U1R8087",
+    "department": "AIDS",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9af2",
+    "userId": "6b3103168205d304449d9af1",
+    "studentId": "252U1R8088",
+    "department": "AIDS",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9af4",
+    "userId": "6b3103168205d304449d9af3",
+    "studentId": "252U1R8089",
+    "department": "AIDS",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9af6",
+    "userId": "6b3103168205d304449d9af5",
+    "studentId": "252U1R8090",
+    "department": "AIDS",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9af8",
+    "userId": "6b3103168205d304449d9af7",
+    "studentId": "252U1R8091",
+    "department": "AIDS",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9afa",
+    "userId": "6b3103168205d304449d9af9",
+    "studentId": "252U1R8092",
+    "department": "AIDS",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9afc",
+    "userId": "6b3103168205d304449d9afb",
+    "studentId": "252U1R8093",
+    "department": "AIDS",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9afe",
+    "userId": "6b3103168205d304449d9afd",
+    "studentId": "252U1R8094",
+    "department": "AIDS",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b00",
+    "userId": "6b3103168205d304449d9aff",
+    "studentId": "252U1R8095",
+    "department": "AIDS",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b02",
+    "userId": "6b3103168205d304449d9b01",
+    "studentId": "252U1R8096",
+    "department": "AIDS",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b04",
+    "userId": "6b3103168205d304449d9b03",
+    "studentId": "252U1R8097",
+    "department": "AIDS",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b06",
+    "userId": "6b3103168205d304449d9b05",
+    "studentId": "252U1R8098",
+    "department": "AIDS",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b08",
+    "userId": "6b3103168205d304449d9b07",
+    "studentId": "252U1R8099",
+    "department": "AIDS",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b0a",
+    "userId": "6b3103168205d304449d9b09",
+    "studentId": "252U1R8100",
+    "department": "AIDS",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b0c",
+    "userId": "6b3103168205d304449d9b0b",
+    "studentId": "252U1R8101",
+    "department": "AIDS",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b0e",
+    "userId": "6b3103168205d304449d9b0d",
+    "studentId": "252U1R8102",
+    "department": "AIDS",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b10",
+    "userId": "6b3103168205d304449d9b0f",
+    "studentId": "252U1R8103",
+    "department": "AIDS",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b12",
+    "userId": "6b3103168205d304449d9b11",
+    "studentId": "252U1R8104",
+    "department": "AIDS",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b14",
+    "userId": "6b3103168205d304449d9b13",
+    "studentId": "252U1R8105",
+    "department": "AIDS",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b16",
+    "userId": "6b3103168205d304449d9b15",
+    "studentId": "252U1R8106",
+    "department": "AIDS",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b18",
+    "userId": "6b3103168205d304449d9b17",
+    "studentId": "252U1R8107",
+    "department": "AIDS",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b1a",
+    "userId": "6b3103168205d304449d9b19",
+    "studentId": "252U1R8108",
+    "department": "AIDS",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b1c",
+    "userId": "6b3103168205d304449d9b1b",
+    "studentId": "252U1R8109",
+    "department": "AIDS",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b1e",
+    "userId": "6b3103168205d304449d9b1d",
+    "studentId": "252U1R8110",
+    "department": "AIDS",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b20",
+    "userId": "6b3103168205d304449d9b1f",
+    "studentId": "252U1R8111",
+    "department": "AIDS",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b22",
+    "userId": "6b3103168205d304449d9b21",
+    "studentId": "252U1R8112",
+    "department": "AIDS",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b24",
+    "userId": "6b3103168205d304449d9b23",
+    "studentId": "252U1R8113",
+    "department": "AIDS",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b26",
+    "userId": "6b3103168205d304449d9b25",
+    "studentId": "252U1R8114",
+    "department": "AIDS",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b28",
+    "userId": "6b3103168205d304449d9b27",
+    "studentId": "252U1R8115",
+    "department": "AIDS",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b2a",
+    "userId": "6b3103168205d304449d9b29",
+    "studentId": "252U1R8116",
+    "department": "AIDS",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b2c",
+    "userId": "6b3103168205d304449d9b2b",
+    "studentId": "252U1R8117",
+    "department": "AIDS",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b2e",
+    "userId": "6b3103168205d304449d9b2d",
+    "studentId": "252U1R8118",
+    "department": "AIDS",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b30",
+    "userId": "6b3103168205d304449d9b2f",
+    "studentId": "252U1R8119",
+    "department": "AIDS",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b32",
+    "userId": "6b3103168205d304449d9b31",
+    "studentId": "252U1R8120",
+    "department": "AIQE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b34",
+    "userId": "6b3103168205d304449d9b33",
+    "studentId": "252U1R8121",
+    "department": "AIQE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b36",
+    "userId": "6b3103168205d304449d9b35",
+    "studentId": "252U1R8122",
+    "department": "AIQE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b38",
+    "userId": "6b3103168205d304449d9b37",
+    "studentId": "252U1R8123",
+    "department": "AIQE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b3a",
+    "userId": "6b3103168205d304449d9b39",
+    "studentId": "252U1R8124",
+    "department": "AIQE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b3c",
+    "userId": "6b3103168205d304449d9b3b",
+    "studentId": "252U1R8125",
+    "department": "AIQE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b3e",
+    "userId": "6b3103168205d304449d9b3d",
+    "studentId": "252U1R8126",
+    "department": "AIQE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b40",
+    "userId": "6b3103168205d304449d9b3f",
+    "studentId": "252U1R8127",
+    "department": "AIQE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b42",
+    "userId": "6b3103168205d304449d9b41",
+    "studentId": "252U1R8128",
+    "department": "AIQE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b44",
+    "userId": "6b3103168205d304449d9b43",
+    "studentId": "252U1R8129",
+    "department": "AIQE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b46",
+    "userId": "6b3103168205d304449d9b45",
+    "studentId": "252U1R8130",
+    "department": "AIQE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b48",
+    "userId": "6b3103168205d304449d9b47",
+    "studentId": "252U1R8131",
+    "department": "AIQE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b4a",
+    "userId": "6b3103168205d304449d9b49",
+    "studentId": "252U1R8132",
+    "department": "AIQE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b4c",
+    "userId": "6b3103168205d304449d9b4b",
+    "studentId": "252U1R8133",
+    "department": "AIQE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b4e",
+    "userId": "6b3103168205d304449d9b4d",
+    "studentId": "252U1R8134",
+    "department": "AIQE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b50",
+    "userId": "6b3103168205d304449d9b4f",
+    "studentId": "252U1R8135",
+    "department": "AIQE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b52",
+    "userId": "6b3103168205d304449d9b51",
+    "studentId": "252U1R8136",
+    "department": "AIQE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b54",
+    "userId": "6b3103168205d304449d9b53",
+    "studentId": "252U1R8137",
+    "department": "AIQE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b56",
+    "userId": "6b3103168205d304449d9b55",
+    "studentId": "252U1R8138",
+    "department": "AIQE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b58",
+    "userId": "6b3103168205d304449d9b57",
+    "studentId": "252U1R8139",
+    "department": "AIQE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b5a",
+    "userId": "6b3103168205d304449d9b59",
+    "studentId": "252U1R8140",
+    "department": "AIQE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b5c",
+    "userId": "6b3103168205d304449d9b5b",
+    "studentId": "252U1R8141",
+    "department": "AIQE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b5e",
+    "userId": "6b3103168205d304449d9b5d",
+    "studentId": "252U1R8142",
+    "department": "AIQE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b60",
+    "userId": "6b3103168205d304449d9b5f",
+    "studentId": "252U1R8143",
+    "department": "AIQE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b62",
+    "userId": "6b3103168205d304449d9b61",
+    "studentId": "252U1R8144",
+    "department": "AIQE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b64",
+    "userId": "6b3103168205d304449d9b63",
+    "studentId": "252U1R8145",
+    "department": "AIQE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b66",
+    "userId": "6b3103168205d304449d9b65",
+    "studentId": "252U1R8146",
+    "department": "AIQE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b68",
+    "userId": "6b3103168205d304449d9b67",
+    "studentId": "252U1R8147",
+    "department": "AIQE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b6a",
+    "userId": "6b3103168205d304449d9b69",
+    "studentId": "252U1R8148",
+    "department": "AIQE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b6c",
+    "userId": "6b3103168205d304449d9b6b",
+    "studentId": "252U1R8149",
+    "department": "AIQE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b6e",
+    "userId": "6b3103168205d304449d9b6d",
+    "studentId": "252U1R8150",
+    "department": "AIQE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b70",
+    "userId": "6b3103168205d304449d9b6f",
+    "studentId": "252U1R8151",
+    "department": "AIQE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b72",
+    "userId": "6b3103168205d304449d9b71",
+    "studentId": "252U1R8152",
+    "department": "AIQE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b74",
+    "userId": "6b3103168205d304449d9b73",
+    "studentId": "252U1R8153",
+    "department": "AIQE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b76",
+    "userId": "6b3103168205d304449d9b75",
+    "studentId": "252U1R8154",
+    "department": "AIQE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b78",
+    "userId": "6b3103168205d304449d9b77",
+    "studentId": "252U1R8155",
+    "department": "AIQE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b7a",
+    "userId": "6b3103168205d304449d9b79",
+    "studentId": "252U1R8156",
+    "department": "AIQE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b7c",
+    "userId": "6b3103168205d304449d9b7b",
+    "studentId": "252U1R8157",
+    "department": "AIQE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b7e",
+    "userId": "6b3103168205d304449d9b7d",
+    "studentId": "252U1R8158",
+    "department": "AIQE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b80",
+    "userId": "6b3103168205d304449d9b7f",
+    "studentId": "252U1R8159",
+    "department": "AIQE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b82",
+    "userId": "6b3103168205d304449d9b81",
+    "studentId": "252U1R8160",
+    "department": "AIAGA",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b84",
+    "userId": "6b3103168205d304449d9b83",
+    "studentId": "252U1R8161",
+    "department": "AIAGA",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b86",
+    "userId": "6b3103168205d304449d9b85",
+    "studentId": "252U1R8162",
+    "department": "AIAGA",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b88",
+    "userId": "6b3103168205d304449d9b87",
+    "studentId": "252U1R8163",
+    "department": "AIAGA",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b8a",
+    "userId": "6b3103168205d304449d9b89",
+    "studentId": "252U1R8164",
+    "department": "AIAGA",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b8c",
+    "userId": "6b3103168205d304449d9b8b",
+    "studentId": "252U1R8165",
+    "department": "AIAGA",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b8e",
+    "userId": "6b3103168205d304449d9b8d",
+    "studentId": "252U1R8166",
+    "department": "AIAGA",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b90",
+    "userId": "6b3103168205d304449d9b8f",
+    "studentId": "252U1R8167",
+    "department": "AIAGA",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b92",
+    "userId": "6b3103168205d304449d9b91",
+    "studentId": "252U1R8168",
+    "department": "AIAGA",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b94",
+    "userId": "6b3103168205d304449d9b93",
+    "studentId": "252U1R8169",
+    "department": "AIAGA",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b96",
+    "userId": "6b3103168205d304449d9b95",
+    "studentId": "252U1R8170",
+    "department": "AIAGA",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b98",
+    "userId": "6b3103168205d304449d9b97",
+    "studentId": "252U1R8171",
+    "department": "AIAGA",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b9a",
+    "userId": "6b3103168205d304449d9b99",
+    "studentId": "252U1R8172",
+    "department": "AIAGA",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b9c",
+    "userId": "6b3103168205d304449d9b9b",
+    "studentId": "252U1R8173",
+    "department": "AIAGA",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9b9e",
+    "userId": "6b3103168205d304449d9b9d",
+    "studentId": "252U1R8174",
+    "department": "AIAGA",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9ba0",
+    "userId": "6b3103168205d304449d9b9f",
+    "studentId": "252U1R8175",
+    "department": "AIAGA",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9ba2",
+    "userId": "6b3103168205d304449d9ba1",
+    "studentId": "252U1R8176",
+    "department": "AIAGA",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9ba4",
+    "userId": "6b3103168205d304449d9ba3",
+    "studentId": "252U1R8177",
+    "department": "AIAGA",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9ba6",
+    "userId": "6b3103168205d304449d9ba5",
+    "studentId": "252U1R8178",
+    "department": "AIAGA",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9ba8",
+    "userId": "6b3103168205d304449d9ba7",
+    "studentId": "252U1R8179",
+    "department": "AIAGA",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9baa",
+    "userId": "6b3103168205d304449d9ba9",
+    "studentId": "252U1R8180",
+    "department": "AIAGA",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bac",
+    "userId": "6b3103168205d304449d9bab",
+    "studentId": "252U1R8181",
+    "department": "AIAGA",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bae",
+    "userId": "6b3103168205d304449d9bad",
+    "studentId": "252U1R8182",
+    "department": "AIAGA",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bb0",
+    "userId": "6b3103168205d304449d9baf",
+    "studentId": "252U1R8183",
+    "department": "AIAGA",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bb2",
+    "userId": "6b3103168205d304449d9bb1",
+    "studentId": "252U1R8184",
+    "department": "AIAGA",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bb4",
+    "userId": "6b3103168205d304449d9bb3",
+    "studentId": "252U1R8185",
+    "department": "AIAGA",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bb6",
+    "userId": "6b3103168205d304449d9bb5",
+    "studentId": "252U1R8186",
+    "department": "AIAGA",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bb8",
+    "userId": "6b3103168205d304449d9bb7",
+    "studentId": "252U1R8187",
+    "department": "AIAGA",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bba",
+    "userId": "6b3103168205d304449d9bb9",
+    "studentId": "252U1R8188",
+    "department": "AIAGA",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bbc",
+    "userId": "6b3103168205d304449d9bbb",
+    "studentId": "252U1R8189",
+    "department": "AIAGA",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bbe",
+    "userId": "6b3103168205d304449d9bbd",
+    "studentId": "252U1R8190",
+    "department": "AIAGA",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bc0",
+    "userId": "6b3103168205d304449d9bbf",
+    "studentId": "252U1R8191",
+    "department": "AIAGA",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bc2",
+    "userId": "6b3103168205d304449d9bc1",
+    "studentId": "252U1R8192",
+    "department": "AIAGA",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bc4",
+    "userId": "6b3103168205d304449d9bc3",
+    "studentId": "252U1R8193",
+    "department": "AIAGA",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bc6",
+    "userId": "6b3103168205d304449d9bc5",
+    "studentId": "252U1R8194",
+    "department": "AIAGA",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bc8",
+    "userId": "6b3103168205d304449d9bc7",
+    "studentId": "252U1R8195",
+    "department": "AIAGA",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bca",
+    "userId": "6b3103168205d304449d9bc9",
+    "studentId": "252U1R8196",
+    "department": "AIAGA",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bcc",
+    "userId": "6b3103168205d304449d9bcb",
+    "studentId": "252U1R8197",
+    "department": "AIAGA",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bce",
+    "userId": "6b3103168205d304449d9bcd",
+    "studentId": "252U1R8198",
+    "department": "AIAGA",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bd0",
+    "userId": "6b3103168205d304449d9bcf",
+    "studentId": "252U1R8199",
+    "department": "AIAGA",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bd2",
+    "userId": "6b3103168205d304449d9bd1",
+    "studentId": "252U1R8200",
+    "department": "CSE CORE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bd4",
+    "userId": "6b3103168205d304449d9bd3",
+    "studentId": "252U1R8201",
+    "department": "CSE CORE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bd6",
+    "userId": "6b3103168205d304449d9bd5",
+    "studentId": "252U1R8202",
+    "department": "CSE CORE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bd8",
+    "userId": "6b3103168205d304449d9bd7",
+    "studentId": "252U1R8203",
+    "department": "CSE CORE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bda",
+    "userId": "6b3103168205d304449d9bd9",
+    "studentId": "252U1R8204",
+    "department": "CSE CORE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bdc",
+    "userId": "6b3103168205d304449d9bdb",
+    "studentId": "252U1R8205",
+    "department": "CSE CORE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bde",
+    "userId": "6b3103168205d304449d9bdd",
+    "studentId": "252U1R8206",
+    "department": "CSE CORE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9be0",
+    "userId": "6b3103168205d304449d9bdf",
+    "studentId": "252U1R8207",
+    "department": "CSE CORE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9be2",
+    "userId": "6b3103168205d304449d9be1",
+    "studentId": "252U1R8208",
+    "department": "CSE CORE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9be4",
+    "userId": "6b3103168205d304449d9be3",
+    "studentId": "252U1R8209",
+    "department": "CSE CORE",
+    "year": 1,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9be6",
+    "userId": "6b3103168205d304449d9be5",
+    "studentId": "252U1R8210",
+    "department": "CSE CORE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9be8",
+    "userId": "6b3103168205d304449d9be7",
+    "studentId": "252U1R8211",
+    "department": "CSE CORE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bea",
+    "userId": "6b3103168205d304449d9be9",
+    "studentId": "252U1R8212",
+    "department": "CSE CORE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bec",
+    "userId": "6b3103168205d304449d9beb",
+    "studentId": "252U1R8213",
+    "department": "CSE CORE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bee",
+    "userId": "6b3103168205d304449d9bed",
+    "studentId": "252U1R8214",
+    "department": "CSE CORE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bf0",
+    "userId": "6b3103168205d304449d9bef",
+    "studentId": "252U1R8215",
+    "department": "CSE CORE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bf2",
+    "userId": "6b3103168205d304449d9bf1",
+    "studentId": "252U1R8216",
+    "department": "CSE CORE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bf4",
+    "userId": "6b3103168205d304449d9bf3",
+    "studentId": "252U1R8217",
+    "department": "CSE CORE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bf6",
+    "userId": "6b3103168205d304449d9bf5",
+    "studentId": "252U1R8218",
+    "department": "CSE CORE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bf8",
+    "userId": "6b3103168205d304449d9bf7",
+    "studentId": "252U1R8219",
+    "department": "CSE CORE",
+    "year": 2,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bfa",
+    "userId": "6b3103168205d304449d9bf9",
+    "studentId": "252U1R8220",
+    "department": "CSE CORE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bfc",
+    "userId": "6b3103168205d304449d9bfb",
+    "studentId": "252U1R8221",
+    "department": "CSE CORE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9bfe",
+    "userId": "6b3103168205d304449d9bfd",
+    "studentId": "252U1R8222",
+    "department": "CSE CORE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9c00",
+    "userId": "6b3103168205d304449d9bff",
+    "studentId": "252U1R8223",
+    "department": "CSE CORE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9c02",
+    "userId": "6b3103168205d304449d9c01",
+    "studentId": "252U1R8224",
+    "department": "CSE CORE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9c04",
+    "userId": "6b3103168205d304449d9c03",
+    "studentId": "252U1R8225",
+    "department": "CSE CORE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9c06",
+    "userId": "6b3103168205d304449d9c05",
+    "studentId": "252U1R8226",
+    "department": "CSE CORE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9c08",
+    "userId": "6b3103168205d304449d9c07",
+    "studentId": "252U1R8227",
+    "department": "CSE CORE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9c0a",
+    "userId": "6b3103168205d304449d9c09",
+    "studentId": "252U1R8228",
+    "department": "CSE CORE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9c0c",
+    "userId": "6b3103168205d304449d9c0b",
+    "studentId": "252U1R8229",
+    "department": "CSE CORE",
+    "year": 3,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9c0e",
+    "userId": "6b3103168205d304449d9c0d",
+    "studentId": "252U1R8230",
+    "department": "CSE CORE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9c10",
+    "userId": "6b3103168205d304449d9c0f",
+    "studentId": "252U1R8231",
+    "department": "CSE CORE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9c12",
+    "userId": "6b3103168205d304449d9c11",
+    "studentId": "252U1R8232",
+    "department": "CSE CORE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9c14",
+    "userId": "6b3103168205d304449d9c13",
+    "studentId": "252U1R8233",
+    "department": "CSE CORE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9c16",
+    "userId": "6b3103168205d304449d9c15",
+    "studentId": "252U1R8234",
+    "department": "CSE CORE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9c18",
+    "userId": "6b3103168205d304449d9c17",
+    "studentId": "252U1R8235",
+    "department": "CSE CORE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9c1a",
+    "userId": "6b3103168205d304449d9c19",
+    "studentId": "252U1R8236",
+    "department": "CSE CORE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9c1c",
+    "userId": "6b3103168205d304449d9c1b",
+    "studentId": "252U1R8237",
+    "department": "CSE CORE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9c1e",
+    "userId": "6b3103168205d304449d9c1d",
+    "studentId": "252U1R8238",
+    "department": "CSE CORE",
+    "year": 4,
+    "phone": ""
+  },
+  {
+    "_id": "6b3103168205d304449d9c20",
+    "userId": "6b3103168205d304449d9c1f",
+    "studentId": "252U1R8239",
+    "department": "CSE CORE",
+    "year": 4,
+    "phone": ""
+  }
+]
