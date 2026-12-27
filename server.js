@@ -10,7 +10,6 @@ const studentRoutes = require("./routes/studentRoutes");
 const attendanceRoutes = require("./routes/attendanceRoutes");
 const announcementRoutes = require("./routes/announcementRoutes");
 const leaveRoutes = require("./routes/leaveRoutes");
-const assessmentRoutes = require("./routes/assessmentRoutes");
 const activityLogRoutes = require("./routes/activityLogRoutes");
 const errorHandler = require("./middlewares/errorHandler");
 
@@ -55,7 +54,6 @@ app.use("/api/students", studentRoutes);
 app.use("/api/attendance", attendanceRoutes);
 app.use("/api/announcements", announcementRoutes);
 app.use("/api/leaves", leaveRoutes);
-app.use("/api/assessments", assessmentRoutes);
 app.use("/api/activity-logs", activityLogRoutes);
 
 // 404 handler for unknown API routes (keeps API errors strictly JSON)

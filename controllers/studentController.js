@@ -6,7 +6,6 @@ const Announcement = require("../models/Announcement");
 const { academicDate } = require("../utils/academicDate");
 const { recordActivity } = require("../utils/activityLog");
 const { departments, normalizeDepartment, departmentPattern } = require("../utils/departments");
-const Assessment = require("../models/Assessment");
 const {
   isPlainObject,
   isNonEmptyString,
@@ -607,9 +606,6 @@ const deleteStudentById = async (req, res, next) => {
         success: false,
         message: "This student has leave history. The record cannot be deleted while that history is retained.",
       });
-    }
-    if (await Assessment.exists({ studentId: id })) {
-      return res.status(409).json({ success: false, message: "This student has assessment history and cannot be deleted." });
     }
     await Student.findByIdAndDelete(id);
     const logResult = await recordActivity(req, { action: "delete", module: "students", targetId: id,

@@ -22,7 +22,6 @@ import AdminAttendance from "./pages/admin/Attendance";
 import AttendanceHistory from "./components/AttendanceHistory";
 import Announcements from "./components/Announcements";
 import LeaveRequests from "./pages/LeaveRequests";
-import Assessments from "./pages/Assessments";
 import ActivityLogs from "./pages/admin/ActivityLogs";
 import ActivityWarning from "./components/ActivityWarning";
 
@@ -58,8 +57,6 @@ const App = () => {
           <Route path="/login" element={<Login />} />
           <Route path="/admin/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route path="/student/assessments" element={<ProtectedRoute allowedRoles={["student"]}><DashboardLayout title="My Assessments"><Assessments /></DashboardLayout></ProtectedRoute>} />
-          <Route path="/admin/assessments" element={<ProtectedRoute allowedRoles={["admin"]}><DashboardLayout title="Assessments"><Assessments admin /></DashboardLayout></ProtectedRoute>} />
           <Route path="/admin/activity-logs" element={<ProtectedRoute allowedRoles={["admin"]}><DashboardLayout title="Activity Logs"><ActivityLogs /></DashboardLayout></ProtectedRoute>} />
           <Route path="/student/attendance" element={
             <ProtectedRoute allowedRoles={["student"]}><DashboardLayout title="My Attendance"><AttendanceHistory /></DashboardLayout></ProtectedRoute>

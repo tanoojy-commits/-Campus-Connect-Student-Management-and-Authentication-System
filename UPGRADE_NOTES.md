@@ -2,7 +2,7 @@
 
 ## Deployment status
 
-The local working tree contains assessment and activity-log routes and pages.
+The application includes activity-log routes and pages.
 At inspection, remote `main` was at `a51c00a` and did not contain those files.
 The live homepage returned HTTP 200 and referenced the older frontend bundle.
 The Render dashboard's selected branch, deployed commit and build settings
@@ -35,10 +35,8 @@ read-only report of recognized and unrecognized department/year groups.
 ## Collections
 
 The existing `students`, `attendances`, `leaverequests` and `announcements`
-collections remain in use. Mongoose adds `assessments` and `activitylogs`
-when records are first written. Assessments reference a student and recorder,
-and store subject, name, date, marks and publication status. Activity logs
-store the actor, target, action, module, values, description and timestamps.
+collections remain in use. Activity logs store the actor, target, action,
+module, values, description and timestamps.
 Log writes follow successful mutations. A failed log write produces a warning;
 the mutation may already be saved. Direct database edits do not generate logs.
 
@@ -66,13 +64,9 @@ Existing endpoints remain available under `/api`.
 | GET, POST | /api/leaves | List or submit requests |
 | PUT | /api/leaves/:id/cancel | Cancel a pending request |
 | PUT | /api/leaves/:id/review | Review a request |
-| GET, POST | /api/assessments | Filter or create assessments |
-| GET | /api/assessments/my | Own published results |
-| PUT, DELETE | /api/assessments/:id | Update, publish or delete |
 | GET | /api/activity-logs | Search and filter activity history |
 
-Assessment filters are `search`, `department`, `year`, `subject` and
-`student`. Activity filters are `search`, `date`, `action`, `module`,
+Activity filters are `search`, `date`, `action`, `module`,
 `student` and `page`.
 
 ## Postman
@@ -80,9 +74,7 @@ Assessment filters are `search`, `department`, `year`, `subject` and
 Import `postman/CampusConnect.postman_collection.json`. Set the collection's
 `baseUrl` to the test service and use a separate test database for mutations.
 Set the collection's existing session variables using your own test accounts.
-For the assessment folder, set `assessmentStudentId` to an existing test
-student in AIDE, Year 1. Create, edit and publish a result, inspect its history,
-then remove only that test result if desired. Refresh the UI to check persistence.
+Refresh the UI to check persistence after changes.
 
 ## Student JSON
 

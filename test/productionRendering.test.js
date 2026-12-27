@@ -25,8 +25,6 @@ before(async () => {
       "/api/attendance/my-summary": { total: 0, present: 0, absent: 0, percentage: 0 },
       "/api/leaves/my": [],
       "/api/announcements": [],
-      "/api/assessments": [],
-      "/api/assessments/my": [],
       "/api/activity-logs": [],
     }[req.url];
     res.writeHead(data === undefined ? 404 : 200, { "Content-Type": "application/json" });
@@ -66,8 +64,4 @@ test("production student login renders", () => render("/login", null, "Student P
 test("production admin login renders", () => render("/admin/login", null, "Administrator Portal"));
 test("production student dashboard renders with a synthetic profile", () => render("/student/dashboard", "student", "Welcome, Example User"));
 test("production admin dashboard renders with synthetic data", () => render("/admin/dashboard", "admin", "Administration dashboard"));
-test("production assessment and log pages render", async () => {
-  await render("/student/assessments", "student", "Your published results");
-  await render("/admin/assessments", "admin", "Manage marks and publish results");
-  await render("/admin/activity-logs", "admin", "Read-only history");
-});
+test("production activity logs render", () => render("/admin/activity-logs", "admin", "Read-only history"));

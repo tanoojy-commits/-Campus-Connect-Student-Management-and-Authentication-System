@@ -9,7 +9,6 @@ import {
   Megaphone,
   CalendarDays,
   LogOut,
-  BookOpen,
   ClipboardList,
   X,
 } from "lucide-react";
@@ -27,7 +26,6 @@ const Sidebar = ({ open, onClose }) => {
         { to: "/admin/attendance", label: "Attendance", icon: ClipboardCheck },
         { to: "/admin/announcements", label: "Announcements", icon: Megaphone },
         { to: "/admin/leaves", label: "Leave Requests", icon: CalendarDays },
-        { to: "/admin/assessments", label: "Assessments", icon: BookOpen },
         { to: "/admin/activity-logs", label: "Activity Logs", icon: ClipboardList },
         { to: "/admin/profile", label: "My Profile", icon: UserCircle },
       ]
@@ -37,7 +35,6 @@ const Sidebar = ({ open, onClose }) => {
         { to: "/student/attendance", label: "My Attendance", icon: ClipboardCheck },
         { to: "/student/announcements", label: "Announcements", icon: Megaphone },
         { to: "/student/leaves", label: "Leave Requests", icon: CalendarDays },
-        { to: "/student/assessments", label: "My Assessments", icon: BookOpen },
       ];
 
 

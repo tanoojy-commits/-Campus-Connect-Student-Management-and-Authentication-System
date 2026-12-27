@@ -48,14 +48,6 @@
     {
       "key": "leaveTo",
       "value": ""
-    },
-    {
-      "key": "assessmentId",
-      "value": ""
-    },
-    {
-      "key": "assessmentStudentId",
-      "value": ""
     }
   ],
   "item": [
@@ -1344,46 +1336,10 @@
       ]
     },
     {
-      "name": "Assessments and activity logs",
+      "name": "Activity logs",
       "item": [
         {
-          "name": "Create assessment",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "Bearer {{adminToken}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/assessments",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"studentId\": \"{{assessmentStudentId}}\",\n  \"department\": \"AIDE\",\n  \"year\": 1,\n  \"subject\": \"Backend Development Fundamentals\",\n  \"maximumMarks\": 20,\n  \"obtainedMarks\": 16,\n  \"published\": false,\n  \"assessmentName\": \"Assignment 1\",\n  \"assessmentDate\": \"2026-12-27\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "if (pm.response.code === 201) pm.collectionVariables.set('assessmentId', pm.response.json().data._id);"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "List assessments",
+          "name": "List activity logs",
           "request": {
             "method": "GET",
             "header": [
@@ -1392,98 +1348,7 @@
                 "value": "Bearer {{adminToken}}"
               }
             ],
-            "url": "{{baseUrl}}/api/assessments"
-          }
-        },
-        {
-          "name": "Update marks",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "Bearer {{adminToken}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/assessments/{{assessmentId}}",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"obtainedMarks\": 18\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "Publish results",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "Bearer {{adminToken}}"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": "{{baseUrl}}/api/assessments/{{assessmentId}}",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"published\": true\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "My published results",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "Bearer {{studentToken}}"
-              }
-            ],
-            "url": "{{baseUrl}}/api/assessments/my"
-          }
-        },
-        {
-          "name": "Activity logs",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "Bearer {{adminToken}}"
-              }
-            ],
-            "url": "{{baseUrl}}/api/activity-logs?module=assessments"
-          }
-        },
-        {
-          "name": "Delete assessment",
-          "request": {
-            "method": "DELETE",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "Bearer {{adminToken}}"
-              }
-            ],
-            "url": "{{baseUrl}}/api/assessments/{{assessmentId}}"
+            "url": "{{baseUrl}}/api/activity-logs"
           }
         }
       ]
