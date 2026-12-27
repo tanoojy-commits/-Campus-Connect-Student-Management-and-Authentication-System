@@ -80,3 +80,22 @@ test("assigned group is loaded from the student profile", async (t) => {
   assert.equal(res.body.department, "AIQE");
   assert.equal(res.body.year, 3);
 });
+
+test("a concurrent overlap rejected by the database returns a conflict", async (t) => {
+  t.mock.method(Timetable, "exists", async () => null);
+  t.mock.method(Timetable, "create", async () => { throw Object.assign(new Error("duplicate"), { code: 11000 }); });
+  const res = response();
+  await controller.createTimetable({ user: { id: id() }, body: classValues() }, res, next);
+  assert.equal(res.code, 409);
+});
+
+test("a saved class reports a warning if its activity entry fails", async (t) => {
+  t.mock.method(Timetable, "exists", async () => null);
+  t.mock.method(Timetable, "create", async () => ({ ...classValues(), _id: id() }));
+  t.mock.method(ActivityLog, "create", async () => { throw new Error("Storage unavailable"); });
+  t.mock.method(console, "error", () => {});
+  const res = response();
+  await controller.createTimetable({ user: { id: id(), role: "admin" }, body: classValues() }, res, next);
+  assert.equal(res.code, 201);
+  assert.match(res.body.warning, /activity log could not be recorded/);
+});
