@@ -48,6 +48,10 @@
     {
       "key": "leaveTo",
       "value": ""
+    },
+    {
+      "key": "timetableId",
+      "value": ""
     }
   ],
   "item": [
@@ -1349,6 +1353,125 @@
               }
             ],
             "url": "{{baseUrl}}/api/activity-logs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Timetable",
+      "item": [
+        {
+          "name": "Create class",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/timetables",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"department\": \"AIDE\",\n  \"year\": 1,\n  \"day\": \"Monday\",\n  \"subject\": \"Linear Algebra\",\n  \"facultyName\": \"Example Faculty\",\n  \"startTime\": \"09:00\",\n  \"endTime\": \"10:00\",\n  \"roomNumber\": \"R101\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) pm.collectionVariables.set('timetableId', pm.response.json().data._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List group",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/timetables?department=AIDE&year=1"
+          }
+        },
+        {
+          "name": "My timetable",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/timetables/my"
+          }
+        },
+        {
+          "name": "Edit class",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/timetables/{{timetableId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomNumber\": \"R102\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete class",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/timetables/{{timetableId}}"
+          }
+        },
+        {
+          "name": "Timetable activity",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/activity-logs?module=timetable"
           }
         }
       ]

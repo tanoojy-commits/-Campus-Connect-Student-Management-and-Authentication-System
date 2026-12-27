@@ -26,7 +26,9 @@ before(async () => {
       "/api/leaves/my": [],
       "/api/announcements": [],
       "/api/activity-logs": [],
-    }[req.url];
+      "/api/timetables": [],
+      "/api/timetables/my": [],
+    }[req.url.split("?")[0]];
     res.writeHead(data === undefined ? 404 : 200, { "Content-Type": "application/json" });
     res.end(JSON.stringify({ success: data !== undefined, data }));
   });
@@ -65,3 +67,7 @@ test("production admin login renders", () => render("/admin/login", null, "Admin
 test("production student dashboard renders with a synthetic profile", () => render("/student/dashboard", "student", "Welcome, Example User"));
 test("production admin dashboard renders with synthetic data", () => render("/admin/dashboard", "admin", "Administration dashboard"));
 test("production activity logs render", () => render("/admin/activity-logs", "admin", "Read-only history"));
+test("production timetable pages render", async () => {
+  await render("/admin/timetable", "admin", "Timetable management");
+  await render("/student/timetable", "student", "Today’s classes");
+});

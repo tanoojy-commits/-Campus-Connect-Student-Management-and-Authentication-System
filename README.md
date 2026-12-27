@@ -1,5 +1,33 @@
 # CampusConnect – Full-Stack Student Management & Authentication System
 
+## Timetable
+
+The admin Timetable page manages Monday–Saturday classes by department and
+year. My Timetable shows the signed-in student's group, including today's
+classes. The current application stores student profiles in the existing
+student document. Timetable data is loaded from MongoDB.
+
+The timetable routes require the connected database to be
+`authentication_system_db`. On startup the server creates the `timetables`
+collection and its unique overlap index if needed. Classes with adjacent
+times are allowed. The index also prevents simultaneous overlapping saves.
+Activity entries are written after successful changes; a failed log write
+returns a warning because the class change may already be saved.
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| POST | /api/timetables | Create a class |
+| GET | /api/timetables | List classes, optionally filtered by department, year and day |
+| GET | /api/timetables/my | View the student's assigned group |
+| PUT | /api/timetables/:id | Edit a class |
+| DELETE | /api/timetables/:id | Delete a class |
+
+The Postman collection includes timetable requests. Run
+`node --test test/timetable.test.js` for local controller tests. The optional
+`test/timetableDatabase.test.js` uses a uniquely named disposable database
+on the configured Atlas cluster when `RUN_TIMETABLE_INTEGRATION=1` is set.
+It removes only that test database after checking that it was empty initially.
+
 ## Departments and activity logs
 
 Student forms use AIDE, AIML, AIDS, AIQE, AIAGA and CSE CORE, with years 1–4.

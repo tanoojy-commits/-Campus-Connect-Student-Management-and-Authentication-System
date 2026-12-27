@@ -3,6 +3,7 @@ require("dotenv").config();
 const path = require("path");
 const express = require("express");
 const cors = require("cors");
+const mongoose = require("mongoose");
 
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
@@ -11,6 +12,8 @@ const attendanceRoutes = require("./routes/attendanceRoutes");
 const announcementRoutes = require("./routes/announcementRoutes");
 const leaveRoutes = require("./routes/leaveRoutes");
 const activityLogRoutes = require("./routes/activityLogRoutes");
+const timetableRoutes = require("./routes/timetableRoutes");
+const Timetable = require("./models/Timetable");
 const errorHandler = require("./middlewares/errorHandler");
 
 const app = express();
@@ -55,6 +58,7 @@ app.use("/api/attendance", attendanceRoutes);
 app.use("/api/announcements", announcementRoutes);
 app.use("/api/leaves", leaveRoutes);
 app.use("/api/activity-logs", activityLogRoutes);
+app.use("/api/timetables", timetableRoutes);
 
 // 404 handler for unknown API routes (keeps API errors strictly JSON)
 app.use("/api", (_req, res) => {
@@ -97,6 +101,10 @@ app.use(errorHandler);
 const startServer = async () => {
   try {
     await connectDB();
+    if (mongoose.connection.name === "authentication_system_db") {
+      await Timetable.createCollection();
+      await Timetable.createIndexes();
+    }
 
     const server = app.listen(PORT, () => {
       console.log(`CampusConnect server running on port ${PORT}`);
@@ -107,7 +115,7 @@ const startServer = async () => {
       process.exit(1);
     });
   } catch (error) {
-    console.error("MongoDB connection error:", error.message);
+    console.error("Server startup failed:", error.message);
     process.exit(1);
   }
 };
