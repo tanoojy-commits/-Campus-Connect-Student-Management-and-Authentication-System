@@ -1,9 +1,11 @@
 const jwt = require("jsonwebtoken");
+const Student = require("../models/Student");
 
 /**
- * Middleware to verify JWT Bearer token and attach decoded user payload to req.user.
+ * Middleware to verify JWT Bearer token, confirm the account still exists
+ * in MongoDB, and attach verified user details to req.user.
  */
-const authenticateToken = (req, res, next) => {
+const authenticateToken = async (req, res, next) => {
   const authHeader = req.headers["authorization"];
 
   // Accept strictly "Authorization: Bearer <token>"
@@ -42,12 +44,24 @@ const authenticateToken = (req, res, next) => {
       });
     }
 
-    // Attach verified identity from token only (never trust role/id from req.body)
+    // Confirm the user still exists in MongoDB (rejects old tokens of deleted accounts)
+    const currentUser = await Student.findById(decoded.id).select(
+      "email role studentId"
+    );
+
+    if (!currentUser) {
+      return res.status(401).json({
+        success: false,
+        message: "Access Denied: Account no longer exists",
+      });
+    }
+
+    // Attach verified database identity (never trust role/id from req.body)
     req.user = {
-      id: decoded.id,
-      email: decoded.email,
-      role: decoded.role,
-      studentId: decoded.studentId,
+      id: String(currentUser._id),
+      email: currentUser.email,
+      role: currentUser.role,
+      studentId: currentUser.studentId,
     };
     return next();
   } catch (error) {
@@ -57,10 +71,13 @@ const authenticateToken = (req, res, next) => {
         message: "Token Expired",
       });
     }
-    return res.status(403).json({
-      success: false,
-      message: "Invalid Token",
-    });
+    if (error.name === "JsonWebTokenError" || error.name === "CastError") {
+      return res.status(403).json({
+        success: false,
+        message: "Invalid Token",
+      });
+    }
+    return next(error);
   }
 };
 

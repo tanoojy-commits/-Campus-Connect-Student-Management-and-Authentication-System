@@ -1,10 +1,20 @@
 # Dependencies
 node_modules/
+frontend/node_modules/
+
+# Frontend production build (built during deployment)
+frontend/dist/
 
 # Environment variables & secrets (NEVER commit .env)
 .env
 .env.local
 .env.*.local
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+
+# Local Atlas import data contains an actual administrator reference.
+database-import/announcements.json
 
 # Logs
 npm-debug.log*

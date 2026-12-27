@@ -2,7 +2,7 @@
 
 ## Database Overview
 - **Database Engine:** MongoDB Atlas (NoSQL document database)
-- **Database Name:** `campus_connect_db` (specified in `MONGODB_URL` inside `.env`)
+- **Database Name:** `campusconnect_db` (specified in `MONGODB_URL` inside `.env`)
 - **ODM Library:** Mongoose
 - **Collection Name:** `students` (automatically pluralized from the `Student` model)
 
@@ -29,7 +29,7 @@ The database connection logic is isolated in `config/db.js`:
 | `updatedAt` | `Date` | Updated automatically by `{ timestamps: true }` | No | Auto |
 
 ## Data Security & Password Storage
-- **Hashing:** `await bcrypt.hash(password, 10)` generates a salted one-way hash using 10 salt rounds before saving on registration, admin setup (`scripts/createAdmin.js`), and admin password resets.
+- **Hashing:** `await bcrypt.hash(password, 10)` generates a salted one-way hash using 10 salt rounds before saving on registration and admin setup (`scripts/createAdmin.js`).
 - **Verification:** `await bcrypt.compare(plainPassword, user.password)` verifies passwords during login.
 - **Never Exposed:**
   - Read/update queries explicitly call `.select("-password")`.
@@ -38,7 +38,7 @@ The database connection logic is isolated in `config/db.js`:
 
 ## Unique Constraints & Duplicate Handling
 - `email` and `studentId` both have `unique: true`.
-- Controllers perform explicit `Student.findOne(...)` duplicate checks before insert/update.
+- Controllers perform explicit `Student.findOne(...)` duplicate checks before inserting new records.
 - If a race-condition duplicate key error (`error.code === 11000`) occurs in MongoDB, `middlewares/errorHandler.js` converts it into a clean `400` response without exposing raw database messages.
 
 ## Mongoose CRUD Operations Used
@@ -46,10 +46,22 @@ The database connection logic is isolated in `config/db.js`:
 | Operation | Method Used | Where |
 | :--- | :--- | :--- |
 | Create | `Student.create()` | `authController.register`, `scripts/createAdmin.js` |
-| Check duplicate | `Student.findOne({ $or: [...] })` | `authController.register`, `studentController.updateStudentById`, `scripts/createAdmin.js` |
+| Check duplicate | `Student.findOne({ $or: [...] })` | `authController.register`, `scripts/createAdmin.js` |
 | Login lookup | `Student.findOne({ email })` | `authController.login` |
 | Read single | `Student.findById().select("-password")` | `studentController.getProfile`, `studentController.getStudentById` |
 | Read list with query | `Student.find(filter).select("-password").sort().skip().limit()` | `studentController.getAllStudents` |
-| Count records | `Student.countDocuments()` | Pagination total count & last-admin protection |
+| Count records | `Student.countDocuments()` | Pagination total count & last-admin delete protection |
 | Update | `Student.findByIdAndUpdate(id, updates, { new: true, runValidators: true })` | `studentController.updateProfile`, `studentController.updateStudentById` |
 | Delete | `Student.findByIdAndDelete(id)` | `studentController.deleteStudentById` |
+
+# Attendance and announcement collections
+
+The `attendances` collection stores `studentId` and `markedBy` references
+to Student, a date string, a present/absent status and timestamps. The
+compound index on `studentId` and `date` is unique.
+
+The `announcements` collection stores title, description, a `createdBy`
+Student reference and timestamps. The creation timestamp is the publication date.
+
+Student deletion is blocked when attendance history exists. No history is
+automatically removed.

@@ -1,85 +1,86 @@
-# CampusConnect – Student Management and Authentication System
+# CampusConnect – Full-Stack Student Management & Authentication System
 
-An advanced, syllabus-aligned Node.js, Express.js, and MongoDB Atlas backend for student authentication, self-service profile management, and role-based administrator record management.
+A complete full-stack web application built with **React + Vite + Tailwind CSS** on the frontend and a syllabus-compliant **Node.js + Express.js + MongoDB Atlas (Mongoose)** backend.
 
 ## Objectives
 
-- Secure student registration and login using `bcryptjs` and JWT.
-- Protect routes using reusable authentication and role-based authorization middleware.
-- Provide complete MongoDB CRUD operations with validation, filtering, sorting, and pagination.
-- Maintain consistent JSON response formatting and centralized error handling.
-- Keep the entire codebase strictly within the Backend Development Fundamentals syllabus.
+- Provide secure student registration and login using `bcryptjs` and JWT.
+- Protect APIs and UI routes with role-based access control (`student` vs `admin`).
+- Offer a self-service Student Dashboard & Profile editor and a full Admin Dashboard & Student Management directory.
+- Perform every CRUD operation, search, filter, sort, pagination, and dashboard stat directly against MongoDB Atlas (no hardcoded or dummy records).
 
 ## Technology Stack
 
-- **Runtime:** Node.js (CommonJS)
-- **Framework:** Express.js
-- **Database:** MongoDB Atlas with Mongoose
+### Backend (Syllabus-Compliant)
+- **Runtime & Framework:** Node.js (CommonJS), Express.js
+- **Database:** MongoDB Atlas with Mongoose (`campusconnect_db`)
 - **Security & Auth:** `bcryptjs`, `jsonwebtoken`, `dotenv`, `cors`
-- **Development & Testing:** `npm`, `nodemon`, Postman
+- **Dev & Testing:** `npm`, `nodemon`, Postman
+
+### Frontend (UI)
+- React.js, Vite, React Router DOM, Tailwind CSS, Axios, Lucide React
 
 ## Folder Structure
 
 ```text
-├── server.js                              # Express app setup, route mounting, connect-before-listen startup
-├── package.json                           # Dependencies and npm scripts
-├── .env                                   # Local secrets (ignored by git — never commit)
-├── .env.example                           # Environment variable template
-├── .gitignore
-├── config/
-│   └── db.js                              # MongoDB Atlas connection helper
-├── models/
-│   └── Student.js                         # Mongoose Student schema & model
-├── utils/
-│   └── validators.js                      # Shared pure-JavaScript validation helpers
+├── server.js                              # Express API, CORS config, static serving for frontend/dist
+├── package.json                           # Backend scripts (start, dev, create-admin, build)
+├── .env                                   # Local backend secrets (ignored by git)
+├── .env.example                           # Backend env template
+├── config/db.js                           # MongoDB Atlas connection helper
+├── models/Student.js                      # Mongoose Student schema & model
+├── utils/validators.js                    # Pure JS validation helpers
 ├── middlewares/
-│   ├── authenticateToken.js               # Strict Bearer JWT verification
+│   ├── authenticateToken.js               # JWT verification + deleted-account DB check
 │   ├── authorizeAdmin.js                  # Admin RBAC check
 │   └── errorHandler.js                    # Centralized error handler
 ├── controllers/
 │   ├── authController.js                  # Public registration & login
-│   └── studentController.js               # Profile & admin CRUD with pagination/filtering/sorting
+│   └── studentController.js               # Profile, stats & admin CRUD
 ├── routes/
 │   ├── authRoutes.js                      # /api/auth endpoints
 │   └── studentRoutes.js                   # /api/students endpoints
-├── scripts/
-│   └── createAdmin.js                     # One-time secure admin creation script
-├── postman/
-│   └── CampusConnect.postman_collection.json
-├── README.md
+├── scripts/createAdmin.js                 # Secure one-time admin setup script
+├── postman/CampusConnect.postman_collection.json
+├── frontend/
+│   ├── package.json
+│   ├── vite.config.js
+│   ├── index.html
+│   ├── .env.example / .env.development / .env.production
+│   └── src/
+│       ├── api/axios.js                   # Axios client + Bearer interceptor
+│       ├── context/AuthContext.jsx        # Session auth context (sessionStorage JWT)
+│       ├── components/                    # Navbar, Sidebar, ProtectedRoute, Loading, ConfirmDialog
+│       ├── pages/
+│       │   ├── Home.jsx, Login.jsx, Register.jsx
+│       │   ├── student/                   # Dashboard.jsx, Profile.jsx
+│       │   └── admin/                     # Dashboard.jsx, Students.jsx, AddStudent.jsx, EditStudent.jsx, StudentDetails.jsx
+│       ├── App.jsx
+│       ├── main.jsx
+│       └── index.css
 ├── API_DOCUMENTATION.md
 ├── DATABASE_DOCUMENTATION.md
 ├── EVALUATION_GUIDE.md
 └── SYLLABUS_COMPLIANCE.md
 ```
 
-## Installation & Environment Setup
+## Local Setup & Execution
 
-1. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+### 1. Backend Setup
+```powershell
+npm install
+Copy-Item .env.example .env
+```
+Fill in `.env`:
+```env
+PORT=3000
+MONGODB_URL=mongodb+srv://<username>:<password>@cluster.mongodb.net/campusconnect_db
+JWT_SECRET=replace_with_a_secure_random_secret
+JWT_EXPIRES_IN=1d
+FRONTEND_URL=http://localhost:5173
+```
 
-2. **Create `.env` from `.env.example`:**
-   ```powershell
-   Copy-Item .env.example .env
-   ```
-
-3. **Configure `.env`:**
-   ```env
-   PORT=3000
-   MONGODB_URL=mongodb+srv://<username>:<password>@cluster.mongodb.net/campus_connect_db
-   JWT_SECRET=replace_with_a_secure_random_secret
-   JWT_EXPIRES_IN=1d
-   ```
-   - Use a **single slash** before the database name (`campus_connect_db`).
-   - **Never commit `.env`.** It is excluded by `.gitignore`.
-
-## Creating the First Admin Account
-
-Public registration (`POST /api/auth/register`) always assigns `role = "student"`. Create an admin account securely using:
-
-**PowerShell:**
+Create the first admin account (once):
 ```powershell
 $env:ADMIN_NAME="Admin User"
 $env:ADMIN_EMAIL="admin@campus.edu"
@@ -88,35 +89,166 @@ $env:ADMIN_STUDENT_ID="ADMIN001"
 npm run create-admin
 ```
 
-The script validates all fields, checks for duplicates, hashes the password with `bcryptjs`, saves the admin with `role: "admin"`, and disconnects cleanly.
+Start the backend on the port configured by `PORT` in the root `.env`.
+The default is 3000. This workspace uses 3001 because 3000 was occupied:
+```powershell
+npm run dev
+```
 
-## Server Startup
+### 2. Frontend Setup
+Open a second terminal:
+```powershell
+npm --prefix frontend install
+npm --prefix frontend run dev
+```
+Open **`http://localhost:5173`** in your browser.
 
-The server connects to MongoDB Atlas **before** calling `app.listen(PORT)`. If connection fails or `MONGODB_URL` is missing, it logs the error and exits without starting HTTP listeners.
+The development frontend proxies `/api` to the root `.env` port. Production
+also uses `/api`. Restart Vite after changing the port.
 
-- Development: `npm run dev`
-- Production: `npm start`
+### Interface navigation
 
-*(Press `Ctrl+C` and restart after editing `.env` because `nodemon` does not watch `.env`.)*
+The public page is available at `/`. Student entry points are
+`/login` and `/register`, and the administrator entry point is
+`/admin/login`.
+
+Student workspace pages use `/student/dashboard`, `/student/profile` and
+`/student/attendance` and `/student/announcements`. Edit your profile from
+the profile page. Administrator workspace pages use `/admin/dashboard`,
+`/admin/students`, `/admin/attendance`, `/admin/announcements` and
+`/admin/profile`.
+
+### Attendance and announcements
+
+Choose a date, department and year in Attendance, then load the roster.
+Only explicitly selected statuses are saved. Existing marks can be corrected
+on the same screen. Select a student's History link to see their records.
+Academic dates use Asia/Kolkata. An unmarked student is not counted as absent.
+
+Announcements can be created, edited and deleted in the administrator portal.
+Students see the latest published notices in their portal.
+
+Attendance references the existing student record. Deleting a student with
+attendance history is blocked with HTTP 409 so the history remains linked.
+No existing records are migrated or deleted by this upgrade.
+
+Public registration remains student registration. Administrator registration
+with a key was not added in this upgrade. Existing administrator provisioning
+remains available through the project’s existing setup process.
+
+### Verification
+
+The frontend production build and JavaScript syntax checks were run.
+Live Atlas CRUD and Postman requests were not executed during this upgrade.
+The Postman collection includes attendance and announcement request templates.
+Set its local variables before running requests against a disposable test environment.
+
+### Upgrade file summary
+
+- Added `models/Attendance.js`, `models/Announcement.js` and `utils/academicDate.js`.
+- Added `controllers/attendanceController.js`, `controllers/announcementController.js`,
+  `routes/attendanceRoutes.js` and `routes/announcementRoutes.js`.
+- Updated `server.js` and `controllers/studentController.js` for the new routes,
+  dashboard counts and attendance-history deletion protection.
+- Updated `frontend/src/App.jsx`, `components/Sidebar.jsx`,
+  `components/PublicLayout.jsx`, `pages/Home.jsx`, both portal dashboards,
+  `pages/admin/StudentDetails.jsx` and `pages/student/Profile.jsx` under
+  `frontend/src`.
+- Added `frontend/src/components/AttendanceHistory.jsx`,
+  `AttendanceSummary.jsx`, `Announcements.jsx` and
+  `frontend/src/pages/admin/Attendance.jsx`.
+- Removed `frontend/src/pages/About.jsx` and
+  `frontend/src/pages/admin/Departments.jsx`. The separate statistics route
+  was removed.
+- Updated `README.md`, `API_DOCUMENTATION.md`, `DATABASE_DOCUMENTATION.md`,
+  `SYLLABUS_COMPLIANCE.md` and `postman/CampusConnect.postman_collection.json`.
 
 ## API Overview
 
 | Method | Endpoint | Access | Purpose |
 | :--- | :--- | :--- | :--- |
 | `GET` | `/api/health` | Public | Server health check |
-| `POST` | `/api/auth/register` | Public | Register a single student (forces `role: "student"`) |
-| `POST` | `/api/auth/login` | Public | Authenticate user and return signed JWT |
+| `POST` | `/api/auth/register` | Public | Register a student (forces `role: "student"`) |
+| `POST` | `/api/auth/login` | Public | Authenticate user and return JWT |
 | `GET` | `/api/students/profile` | Student / Admin | Retrieve own profile |
-| `PUT` | `/api/students/profile` | Student / Admin | Update own `name`, `department`, `year`, `phone` only |
-| `GET` | `/api/students` | Admin only | List students with filtering, sorting & pagination |
-| `GET` | `/api/students/:id` | Admin only | Retrieve student by MongoDB `_id` |
-| `PUT` | `/api/students/:id` | Admin only | Update student record (protects last admin from demotion) |
-| `DELETE` | `/api/students/:id` | Admin only | Delete student record (protects last admin from deletion) |
+| `PUT` | `/api/students/profile` | Student / Admin | Update own `name`, `department`, `year`, `phone` |
+| `GET` | `/api/students/stats` | Admin only | Live dashboard statistics from MongoDB |
+| `POST` | `/api/students` | Admin only | Create a new student account (forces `role: "student"`) |
+| `GET` | `/api/students` | Admin only | Search, filter, sort, and paginate records |
+| `GET` | `/api/students/:id` | Admin only | Retrieve single student by MongoDB `_id` |
+| `PUT` | `/api/students/:id` | Admin only | Update student `name`, `department`, `year`, `phone` |
+| `DELETE` | `/api/students/:id` | Admin only | Delete a student record (blocks deleting admins) |
 
-## Documentation & Testing Files
+## Deploying on Render (Single Web Service)
 
-- **Full API reference & 26-case test table:** [API_DOCUMENTATION.md](API_DOCUMENTATION.md)
-- **Database schema & CRUD details:** [DATABASE_DOCUMENTATION.md](DATABASE_DOCUMENTATION.md)
-- **Viva & practical evaluation Q&A:** [EVALUATION_GUIDE.md](EVALUATION_GUIDE.md)
-- **Syllabus audit:** [SYLLABUS_COMPLIANCE.md](SYLLABUS_COMPLIANCE.md)
-- **Importable Postman collection:** [postman/CampusConnect.postman_collection.json](postman/CampusConnect.postman_collection.json)
+1. Push your repository to GitHub (never commit `.env` or `frontend/.env`).
+2. Create a new **Web Service** on Render connected to your repo.
+3. Configure:
+   - **Runtime:** Node
+   - **Build Command:** `npm install && npm run build`
+   - **Start Command:** `npm start`
+4. Add Render **Environment Variables**:
+   - `MONGODB_URL` → your MongoDB Atlas URI ending in `/campusconnect_db`
+   - `JWT_SECRET` → strong random secret string
+   - `JWT_EXPIRES_IN` → `1d`
+   - `NODE_ENV` → `production`
+   *(Render supplies `PORT` automatically; `server.js` falls back to `3000` locally.)*
+5. Express automatically serves the React build from `frontend/dist`, routes non-`/api` refreshes to `index.html`, and keeps all `/api/*` endpoints separate.
+
+## Documentation
+
+- [API_DOCUMENTATION.md](API_DOCUMENTATION.md)
+- [DATABASE_DOCUMENTATION.md](DATABASE_DOCUMENTATION.md)
+- [EVALUATION_GUIDE.md](EVALUATION_GUIDE.md)
+- [SYLLABUS_COMPLIANCE.md](SYLLABUS_COMPLIANCE.md)
+- [postman/CampusConnect.postman_collection.json](postman/CampusConnect.postman_collection.json)
+### Department planning
+
+The shared list and aliases are in `shared/departments.json`. New student
+department values are normalized to the approved names. Existing documents
+are left unchanged, and department filters include recognized aliases.
+
+Run the read-only count and population plan with
+
+```powershell
+npm run plan:students
+```
+
+Run the count-planning unit tests with
+
+```powershell
+npm run test:population
+```
+
+It uses the existing `MONGODB_URL` configuration and reports counts only.
+The plan targets 10 students per department **and year**, preserving groups
+already above the target. It also reports administrator counts and unmapped
+groups. No records are written.
+
+The latest read-only snapshot contained 15 students and 3 administrators.
+The mapped student counts were
+
+| Department | Year 1 | Year 2 | Year 3 | Year 4 |
+| --- | ---: | ---: | ---: | ---: |
+| Computer Science Engineering | 1 | 3 | 1 | 1 |
+| AI & Data Engineering | 0 | 0 | 0 | 0 |
+| Electronics and Communication Engineering | 1 | 1 | 0 | 1 |
+| Civil Engineering | 1 | 0 | 1 | 0 |
+| Data Science | 0 | 1 | 1 | 0 |
+| Mechanical Engineering | 0 | 1 | 0 | 1 |
+
+The shortfall is 225 students, for an expected total of 240. No accounts
+were inserted. A student seed or password-change workflow is not included.
+### Leave requests
+
+Students can apply, view their history and cancel pending requests at
+`/student/leaves`. Administrators can filter and review applications at
+`/admin/leaves`. Decisions and remarks are stored in the `leaverequests`
+collection. Approved leave does not alter attendance. Students can edit their
+name and phone on the profile page. Department and year remain administrator
+fields.
+
+The manual import guide is in `database-import/IMPORT_GUIDE.md`. Only the
+five standalone demonstration announcements were prepared. Student,
+attendance and leave import files were not generated. No records were
+inserted into Atlas.

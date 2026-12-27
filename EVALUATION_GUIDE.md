@@ -16,8 +16,8 @@ So automated test scripts can import the Express `app` directly without accident
 ### Q4. How is public admin registration prevented?
 In `controllers/authController.js`, `register()` never reads `role` from `req.body` and explicitly hardcodes `role: "student"`. Admin accounts can only be created via the private CLI script `scripts/createAdmin.js`.
 
-### Q5. How is the last administrator protected?
-In `controllers/studentController.js`, before deleting an admin or changing an admin's role to `"student"`, the code runs `await Student.countDocuments({ role: "admin" })`. If `adminCount <= 1`, the request is rejected with `400 Bad Request`.
+### Q5. Why do `PUT /api/students/profile` and `PUT /api/students/:id` allow only four fields, and how is the last admin protected on delete?
+Both update endpoints use the shared `buildStudentUpdates()` helper in `controllers/studentController.js`, which allows only `name`, `department`, `year`, and `phone` (ignoring `email`, `studentId`, `role`, and `password`). On `DELETE /api/students/:id`, if the target record has `role: "admin"`, the controller checks `Student.countDocuments({ role: "admin" })` and rejects deletion with `400` if it is the last admin.
 
 ### Q6. How are passwords secured?
 Passwords are never stored in plain text or returned in responses:

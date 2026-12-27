@@ -53,6 +53,14 @@ const errorHandler = (err, _req, res, _next) => {
     });
   }
 
+  // Explicit client errors (such as CORS origin rejection)
+  if (err.statusCode && err.statusCode >= 400 && err.statusCode < 500) {
+    return res.status(err.statusCode).json({
+      success: false,
+      message: err.message,
+    });
+  }
+
   // Fallback for unexpected errors (never leak stack trace or DB internals)
   return res.status(500).json({
     success: false,

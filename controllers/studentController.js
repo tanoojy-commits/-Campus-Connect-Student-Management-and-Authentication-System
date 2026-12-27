@@ -1,5 +1,10 @@
 const bcrypt = require("bcryptjs");
 const Student = require("../models/Student");
+const Attendance = require("../models/Attendance");
+const LeaveRequest = require("../models/LeaveRequest");
+const Announcement = require("../models/Announcement");
+const { academicDate } = require("../utils/academicDate");
+const { normalizeDepartment, departmentPattern } = require("../utils/departments");
 const {
   isPlainObject,
   isNonEmptyString,
@@ -20,10 +25,54 @@ const ALLOWED_SORT_FIELDS = [
   "year",
   "createdAt",
 ];
+const ALLOWED_UPDATE_FIELDS = ["name", "department", "year", "phone"];
 const ALLOWED_ROLES = ["student", "admin"];
 const DEFAULT_PAGE = 1;
 const DEFAULT_LIMIT = 10;
 const MAX_LIMIT = 50;
+
+// Helper: pick and validate the four editable fields (name, department, year, phone)
+const buildStudentUpdates = (body) => {
+  const updates = pickAllowedFields(body, ALLOWED_UPDATE_FIELDS);
+
+  if (Object.keys(updates).length === 0) {
+    return {
+      error:
+        "No valid fields provided (allowed: name, department, year, phone)",
+    };
+  }
+
+  if (updates.name !== undefined) {
+    if (!isNonEmptyString(updates.name)) {
+      return { error: "Name must be a non-empty string" };
+    }
+    updates.name = updates.name.trim();
+  }
+
+  if (updates.department !== undefined) {
+    if (!isNonEmptyString(updates.department)) {
+      return { error: "Department must be a non-empty string" };
+    }
+    updates.department = normalizeDepartment(updates.department);
+    if (!updates.department) return { error: "Choose an approved department" };
+  }
+
+  if (updates.year !== undefined) {
+    if (!isValidYear(updates.year)) {
+      return { error: "Year must be an integer between 1 and 4" };
+    }
+    updates.year = Number(updates.year);
+  }
+
+  if (updates.phone !== undefined) {
+    if (!isValidPhone(updates.phone)) {
+      return { error: "Please provide a valid phone number" };
+    }
+    updates.phone = updates.phone.trim();
+  }
+
+  return { updates };
+};
 
 /**
  * GET /api/students/profile
@@ -79,59 +128,14 @@ const updateProfile = async (req, res, next) => {
       });
     }
 
-    const updates = pickAllowedFields(req.body, [
-      "name",
-      "department",
-      "year",
-      "phone",
-    ]);
-
-    if (Object.keys(updates).length === 0) {
+    const { updates, error: validationError } = buildStudentUpdates(
+      pickAllowedFields(req.body, ["name", "phone"])
+    );
+    if (validationError) {
       return res.status(400).json({
         success: false,
-        message:
-          "No valid profile fields provided (allowed: name, department, year, phone)",
+        message: validationError,
       });
-    }
-
-    if (updates.name !== undefined) {
-      if (!isNonEmptyString(updates.name)) {
-        return res.status(400).json({
-          success: false,
-          message: "Name must be a non-empty string",
-        });
-      }
-      updates.name = updates.name.trim();
-    }
-
-    if (updates.department !== undefined) {
-      if (!isNonEmptyString(updates.department)) {
-        return res.status(400).json({
-          success: false,
-          message: "Department must be a non-empty string",
-        });
-      }
-      updates.department = updates.department.trim();
-    }
-
-    if (updates.year !== undefined) {
-      if (!isValidYear(updates.year)) {
-        return res.status(400).json({
-          success: false,
-          message: "Year must be an integer between 1 and 4",
-        });
-      }
-      updates.year = Number(updates.year);
-    }
-
-    if (updates.phone !== undefined) {
-      if (!isValidPhone(updates.phone)) {
-        return res.status(400).json({
-          success: false,
-          message: "Please provide a valid phone number",
-        });
-      }
-      updates.phone = updates.phone.trim();
     }
 
     const updatedStudent = await Student.findByIdAndUpdate(
@@ -158,18 +162,223 @@ const updateProfile = async (req, res, next) => {
 };
 
 /**
+ * GET /api/students/stats
+ * Admin: retrieve real database-derived student statistics for the dashboard.
+ */
+const getDashboardStats = async (_req, res, next) => {
+  try {
+    const allStudents = await Student.find({ role: "student" })
+      .select("name email studentId department year phone createdAt")
+      .sort({ createdAt: -1 });
+
+    const studentsByYear = { year1: 0, year2: 0, year3: 0, year4: 0 };
+    const departmentMap = {};
+    const now = new Date();
+    const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+    const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+    let registrationsThisMonth = 0;
+
+    for (const student of allStudents) {
+      if (student.createdAt >= monthStart && student.createdAt < nextMonth) {
+        registrationsThisMonth += 1;
+      }
+      if (student.year >= 1 && student.year <= 4) {
+        studentsByYear[`year${student.year}`] += 1;
+      }
+
+      const rawDept = normalizeDepartment(student.department) || (student.department || "Unassigned").trim();
+      const key = rawDept.toLowerCase();
+      if (!departmentMap[key]) {
+        departmentMap[key] = {
+          department: rawDept,
+          count: 0,
+          studentsByYear: { year1: 0, year2: 0, year3: 0, year4: 0 },
+        };
+      }
+      departmentMap[key].count += 1;
+      if (student.year >= 1 && student.year <= 4) {
+        departmentMap[key].studentsByYear[`year${student.year}`] += 1;
+      }
+    }
+
+    const departmentCounts = Object.values(departmentMap).sort(
+      (a, b) => b.count - a.count || a.department.localeCompare(b.department)
+    );
+
+    const recentStudents = allStudents.slice(0, 5);
+    const today = academicDate();
+    const [presentToday, absentToday, pendingLeaves, totalAnnouncements] = await Promise.all([
+      Attendance.countDocuments({ date: today, status: "present" }),
+      Attendance.countDocuments({ date: today, status: "absent" }),
+      LeaveRequest.countDocuments({ status: "pending" }),
+      Announcement.countDocuments(),
+    ]);
+
+    return res.status(200).json({
+      success: true,
+      message: "Dashboard statistics retrieved successfully",
+      data: {
+        totalStudents: allStudents.length,
+        totalDepartments: departmentCounts.length,
+        registrationsThisMonth,
+        presentToday,
+        absentToday,
+        pendingLeaves,
+        totalAnnouncements,
+        today,
+        studentsByYear,
+        departmentCounts,
+        recentStudents,
+      },
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+/**
+ * POST /api/students
+ * Admin: create a new student account (role is always forced to "student").
+ */
+const createStudent = async (req, res, next) => {
+  try {
+    if (!isPlainObject(req.body)) {
+      return res.status(400).json({
+        success: false,
+        message: "Request body must be a JSON object",
+      });
+    }
+
+    const { name, email, password, studentId, department, year, phone } =
+      req.body;
+
+    if (
+      !isNonEmptyString(name) ||
+      !isNonEmptyString(email) ||
+      password === undefined ||
+      !isNonEmptyString(studentId) ||
+      !isNonEmptyString(department) ||
+      year === undefined ||
+      year === null ||
+      year === ""
+    ) {
+      return res.status(400).json({
+        success: false,
+        message:
+          "Missing or invalid required fields: name, email, password, studentId, department, and year are required",
+      });
+    }
+
+    if (!isValidEmail(email)) {
+      return res.status(400).json({
+        success: false,
+        message: "Please provide a valid email address",
+      });
+    }
+
+    if (!isValidPassword(password)) {
+      return res.status(400).json({
+        success: false,
+        message: "Password must be a string with at least 6 characters",
+      });
+    }
+
+    if (!isValidYear(year)) {
+      return res.status(400).json({
+        success: false,
+        message: "Year must be an integer between 1 and 4",
+      });
+    }
+
+    if (phone !== undefined && !isValidPhone(phone)) {
+      return res.status(400).json({
+        success: false,
+        message: "Please provide a valid phone number",
+      });
+    }
+
+    const normalizedEmail = email.toLowerCase().trim();
+    const trimmedStudentId = studentId.trim();
+
+    const existingStudent = await Student.findOne({
+      $or: [{ email: normalizedEmail }, { studentId: trimmedStudentId }],
+    });
+
+    if (existingStudent) {
+      return res.status(400).json({
+        success: false,
+        message: "Email or Student ID already exists",
+      });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    // Force new accounts created through this API to always be "student"
+    const student = await Student.create({
+      name: name.trim(),
+      email: normalizedEmail,
+      password: hashedPassword,
+      studentId: trimmedStudentId,
+      department: department.trim(),
+      year: Number(year),
+      phone: phone !== undefined ? phone.trim() : "",
+      role: "student",
+    });
+
+    const studentResponse = student.toObject();
+    delete studentResponse.password;
+
+    return res.status(201).json({
+      success: true,
+      message: "Student created successfully",
+      data: studentResponse,
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+/**
  * GET /api/students
- * Admin: list students with filtering (department, year), sorting, and pagination.
+ * Admin: list students with search, filtering (department, year, role), sorting, and pagination.
  */
 const getAllStudents = async (req, res, next) => {
   try {
     const filter = {};
 
+    // Optional keyword search across name, email, and studentId
+    if (req.query.search !== undefined) {
+      const trimmedSearch = String(req.query.search).trim();
+      if (trimmedSearch !== "") {
+        const searchRegex = {
+          $regex: escapeRegex(trimmedSearch),
+          $options: "i",
+        };
+        filter.$or = [
+          { name: searchRegex },
+          { email: searchRegex },
+          { studentId: searchRegex },
+        ];
+      }
+    }
+
+    // Optional role filter (student or admin)
+    if (req.query.role !== undefined && req.query.role !== "") {
+      const roleFilter = String(req.query.role).trim().toLowerCase();
+      if (!ALLOWED_ROLES.includes(roleFilter)) {
+        return res.status(400).json({
+          success: false,
+          message: 'Invalid role query parameter (allowed: "student", "admin")',
+        });
+      }
+      filter.role = roleFilter;
+    }
+
     // Case-insensitive department search (trimmed and regex-escaped)
     if (req.query.department !== undefined) {
       const trimmedDept = String(req.query.department).trim();
       if (trimmedDept !== "") {
-        filter.department = {
+        filter.department = departmentPattern(trimmedDept) || {
           $regex: escapeRegex(trimmedDept),
           $options: "i",
         };
@@ -181,7 +390,8 @@ const getAllStudents = async (req, res, next) => {
       if (!isValidYear(req.query.year)) {
         return res.status(400).json({
           success: false,
-          message: "Invalid year query parameter (must be an integer from 1 to 4)",
+          message:
+            "Invalid year query parameter (must be an integer from 1 to 4)",
         });
       }
       filter.year = Number(req.query.year);
@@ -293,7 +503,8 @@ const getStudentById = async (req, res, next) => {
 /**
  * PUT /api/students/:id
  * Admin: update a student record by MongoDB ObjectId.
- * Re-hashes password if provided and prevents demoting the last administrator.
+ * Allows only: name, department, year, phone.
+ * Protected fields (email, studentId, role, password) are strictly ignored.
  */
 const updateStudentById = async (req, res, next) => {
   try {
@@ -313,148 +524,25 @@ const updateStudentById = async (req, res, next) => {
       });
     }
 
-    const existingStudent = await Student.findById(id);
-    if (!existingStudent) {
-      return res.status(404).json({
-        success: false,
-        message: "Student not found",
-      });
-    }
-
-    const updates = pickAllowedFields(req.body, [
-      "name",
-      "email",
-      "studentId",
-      "department",
-      "year",
-      "phone",
-      "role",
-    ]);
-
-    // Validate each supplied update field
-    if (updates.name !== undefined) {
-      if (!isNonEmptyString(updates.name)) {
-        return res.status(400).json({
-          success: false,
-          message: "Name must be a non-empty string",
-        });
-      }
-      updates.name = updates.name.trim();
-    }
-
-    if (updates.email !== undefined) {
-      if (!isValidEmail(updates.email)) {
-        return res.status(400).json({
-          success: false,
-          message: "Please provide a valid email address",
-        });
-      }
-      updates.email = updates.email.toLowerCase().trim();
-    }
-
-    if (updates.studentId !== undefined) {
-      if (!isNonEmptyString(updates.studentId)) {
-        return res.status(400).json({
-          success: false,
-          message: "Student ID must be a non-empty string",
-        });
-      }
-      updates.studentId = updates.studentId.trim();
-    }
-
-    if (updates.department !== undefined) {
-      if (!isNonEmptyString(updates.department)) {
-        return res.status(400).json({
-          success: false,
-          message: "Department must be a non-empty string",
-        });
-      }
-      updates.department = updates.department.trim();
-    }
-
-    if (updates.year !== undefined) {
-      if (!isValidYear(updates.year)) {
-        return res.status(400).json({
-          success: false,
-          message: "Year must be an integer between 1 and 4",
-        });
-      }
-      updates.year = Number(updates.year);
-    }
-
-    if (updates.phone !== undefined) {
-      if (!isValidPhone(updates.phone)) {
-        return res.status(400).json({
-          success: false,
-          message: "Please provide a valid phone number",
-        });
-      }
-      updates.phone = updates.phone.trim();
-    }
-
-    if (updates.role !== undefined) {
-      if (!ALLOWED_ROLES.includes(updates.role)) {
-        return res.status(400).json({
-          success: false,
-          message: 'Role must be either "student" or "admin"',
-        });
-      }
-
-      // Prevent accidental demotion of the last administrator account
-      if (existingStudent.role === "admin" && updates.role !== "admin") {
-        const adminCount = await Student.countDocuments({ role: "admin" });
-        if (adminCount <= 1) {
-          return res.status(400).json({
-            success: false,
-            message: "Cannot demote the last administrator account",
-          });
-        }
-      }
-    }
-
-    if (req.body.password !== undefined) {
-      if (!isValidPassword(req.body.password)) {
-        return res.status(400).json({
-          success: false,
-          message: "Password must be a string with at least 6 characters",
-        });
-      }
-      updates.password = await bcrypt.hash(req.body.password, 10);
-    }
-
-    if (Object.keys(updates).length === 0) {
+    const { updates, error: validationError } = buildStudentUpdates(req.body);
+    if (validationError) {
       return res.status(400).json({
         success: false,
-        message: "No valid fields provided to update",
+        message: validationError,
       });
-    }
-
-    // Check for duplicate email or studentId belonging to another record
-    const duplicateChecks = [];
-    if (updates.email !== undefined) {
-      duplicateChecks.push({ email: updates.email });
-    }
-    if (updates.studentId !== undefined) {
-      duplicateChecks.push({ studentId: updates.studentId });
-    }
-
-    if (duplicateChecks.length > 0) {
-      const duplicate = await Student.findOne({
-        _id: { $ne: id },
-        $or: duplicateChecks,
-      });
-      if (duplicate) {
-        return res.status(400).json({
-          success: false,
-          message: "Email or Student ID already exists",
-        });
-      }
     }
 
     const updatedStudent = await Student.findByIdAndUpdate(id, updates, {
       new: true,
       runValidators: true,
     }).select("-password");
+
+    if (!updatedStudent) {
+      return res.status(404).json({
+        success: false,
+        message: "Student not found",
+      });
+    }
 
     return res.status(200).json({
       success: true,
@@ -469,7 +557,7 @@ const updateStudentById = async (req, res, next) => {
 /**
  * DELETE /api/students/:id
  * Admin: delete a student record by MongoDB ObjectId.
- * Prevents deleting the last administrator account.
+ * Prevents deleting administrator accounts through student management APIs.
  */
 const deleteStudentById = async (req, res, next) => {
   try {
@@ -491,17 +579,26 @@ const deleteStudentById = async (req, res, next) => {
       });
     }
 
-    // Prevent accidental removal of the last administrator account
     if (existingStudent.role === "admin") {
-      const adminCount = await Student.countDocuments({ role: "admin" });
-      if (adminCount <= 1) {
-        return res.status(400).json({
-          success: false,
-          message: "Cannot delete the last administrator account",
-        });
-      }
+      return res.status(403).json({
+        success: false,
+        message:
+          "Administrator accounts cannot be deleted through student management APIs",
+      });
     }
 
+    if (await Attendance.exists({ studentId: id })) {
+      return res.status(409).json({
+        success: false,
+        message: "This student has attendance history. The record cannot be deleted while that history is retained.",
+      });
+    }
+    if (await LeaveRequest.exists({ studentId: id })) {
+      return res.status(409).json({
+        success: false,
+        message: "This student has leave history. The record cannot be deleted while that history is retained.",
+      });
+    }
     await Student.findByIdAndDelete(id);
 
     return res.status(200).json({
@@ -517,6 +614,8 @@ const deleteStudentById = async (req, res, next) => {
 module.exports = {
   getProfile,
   updateProfile,
+  getDashboardStats,
+  createStudent,
   getAllStudents,
   getStudentById,
   updateStudentById,

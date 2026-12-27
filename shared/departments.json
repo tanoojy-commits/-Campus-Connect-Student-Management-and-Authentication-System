@@ -1,0 +1,8 @@
+[
+  {"name":"Computer Science Engineering","code":"CSE","aliases":["CSE","Computer Science"]},
+  {"name":"AI & Data Engineering","code":"AI & DE","aliases":["AI & DE","AIDE","AI and Data Engineering"]},
+  {"name":"Electronics and Communication Engineering","code":"ECE","aliases":["ECE","Electronics","Electronics & Communication Engineering"]},
+  {"name":"Civil Engineering","code":null,"aliases":["Civil"]},
+  {"name":"Data Science","code":null,"aliases":["DS"]},
+  {"name":"Mechanical Engineering","code":null,"aliases":["Mechanical","MECH"]}
+]

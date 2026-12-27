@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const { normalizeDepartment } = require("../utils/departments");
 
 const studentSchema = new mongoose.Schema(
   {
@@ -28,6 +29,13 @@ const studentSchema = new mongoose.Schema(
       type: String,
       required: true,
       trim: true,
+      set: (value) => normalizeDepartment(value) || value,
+      validate: {
+        validator(value) {
+          return this.role === "admin" || Boolean(normalizeDepartment(value));
+        },
+        message: "Choose an approved department",
+      },
     },
     year: {
       type: Number,

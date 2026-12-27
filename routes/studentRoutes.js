@@ -4,6 +4,8 @@ const authorizeAdmin = require("../middlewares/authorizeAdmin");
 const {
   getProfile,
   updateProfile,
+  getDashboardStats,
+  createStudent,
   getAllStudents,
   getStudentById,
   updateStudentById,
@@ -16,7 +18,11 @@ const router = express.Router();
 router.get("/profile", authenticateToken, getProfile);
 router.put("/profile", authenticateToken, updateProfile);
 
+// Admin dashboard statistics (must come before /:id)
+router.get("/stats", authenticateToken, authorizeAdmin, getDashboardStats);
+
 // Admin student management routes
+router.post("/", authenticateToken, authorizeAdmin, createStudent);
 router.get("/", authenticateToken, authorizeAdmin, getAllStudents);
 router.get("/:id", authenticateToken, authorizeAdmin, getStudentById);
 router.put("/:id", authenticateToken, authorizeAdmin, updateStudentById);

@@ -6,7 +6,10 @@
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
-    "create-admin": "node scripts/createAdmin.js"
+    "create-admin": "node scripts/createAdmin.js",
+    "plan:students": "node scripts/planStudents.js",
+    "test:population": "node --test test/populationPlan.test.js",
+    "build": "npm --prefix frontend install --include=dev && npm --prefix frontend run build"
   },
   "keywords": [],
   "author": "",
