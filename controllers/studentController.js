@@ -471,22 +471,20 @@ const getAllStudents = async (req, res, next) => {
   }
 };
 
+// Registration numbers and MongoDB IDs share the same route parameter.
+const studentIdentifier = (id) => isValidObjectId(id)
+  ? { _id: id }
+  : { studentId: String(id).trim() };
+
 /**
  * GET /api/students/:id
- * Admin: retrieve a single student record by MongoDB ObjectId.
+ * Admin: retrieve a student by registration number or MongoDB ObjectId.
  */
 const getStudentById = async (req, res, next) => {
   try {
     const { id } = req.params;
 
-    if (!isValidObjectId(id)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid student ID",
-      });
-    }
-
-    const student = await Student.findById(id).select("-password");
+    const student = await Student.findOne(studentIdentifier(id)).select("-password");
 
     if (!student) {
       return res.status(404).json({
@@ -507,20 +505,13 @@ const getStudentById = async (req, res, next) => {
 
 /**
  * PUT /api/students/:id
- * Admin: update a student record by MongoDB ObjectId.
+ * Admin: update a student by registration number or MongoDB ObjectId.
  * Allows only: name, department, year, phone.
  * Protected fields (email, studentId, role, password) are strictly ignored.
  */
 const updateStudentById = async (req, res, next) => {
   try {
     const { id } = req.params;
-
-    if (!isValidObjectId(id)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid student ID",
-      });
-    }
 
     if (!isPlainObject(req.body)) {
       return res.status(400).json({
@@ -537,8 +528,9 @@ const updateStudentById = async (req, res, next) => {
       });
     }
 
-    const previous = await Student.findById(id).select("-password");
-    const updatedStudent = await Student.findByIdAndUpdate(id, updates, {
+    const filter = studentIdentifier(id);
+    const previous = await Student.findOne(filter).select("-password");
+    const updatedStudent = await Student.findOneAndUpdate(filter, updates, {
       new: true,
       runValidators: true,
     }).select("-password");
@@ -565,21 +557,15 @@ const updateStudentById = async (req, res, next) => {
 
 /**
  * DELETE /api/students/:id
- * Admin: delete a student record by MongoDB ObjectId.
+ * Admin: delete a student by registration number or MongoDB ObjectId.
  * Prevents deleting administrator accounts through student management APIs.
  */
 const deleteStudentById = async (req, res, next) => {
   try {
     const { id } = req.params;
 
-    if (!isValidObjectId(id)) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid student ID",
-      });
-    }
-
-    const existingStudent = await Student.findById(id);
+    const filter = studentIdentifier(id);
+    const existingStudent = await Student.findOne(filter);
 
     if (!existingStudent) {
       return res.status(404).json({
@@ -596,21 +582,25 @@ const deleteStudentById = async (req, res, next) => {
       });
     }
 
-    if (await Attendance.exists({ studentId: id })) {
+    const studentObjectId = existingStudent._id;
+    if (await Attendance.exists({ studentId: studentObjectId })) {
       return res.status(409).json({
         success: false,
         message: "This student has attendance history. The record cannot be deleted while that history is retained.",
       });
     }
-    if (await LeaveRequest.exists({ studentId: id })) {
+    if (await LeaveRequest.exists({ studentId: studentObjectId })) {
       return res.status(409).json({
         success: false,
         message: "This student has leave history. The record cannot be deleted while that history is retained.",
       });
     }
-    await Student.findByIdAndDelete(id);
-    const logResult = await recordActivity(req, { action: "delete", module: "students", targetId: id,
-      studentId: id, previous: existingStudent, description: "Student deleted." });
+    const deleted = await Student.findOneAndDelete({ ...filter, _id: studentObjectId });
+    if (!deleted) {
+      return res.status(404).json({ success: false, message: "Student not found" });
+    }
+    const logResult = await recordActivity(req, { action: "delete", module: "students", targetId: studentObjectId,
+      studentId: studentObjectId, previous: existingStudent, description: "Student deleted." });
 
     return res.status(200).json({
       success: true,
