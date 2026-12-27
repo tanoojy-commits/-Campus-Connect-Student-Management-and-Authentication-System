@@ -35,17 +35,17 @@ async function request(query) {
   return res;
 }
 
-test("defaults to ten records and keeps filters and sorting", async t => {
+test("defaults to all records and keeps filters and sorting", async t => {
   const calls = mockStudents(t, 125);
   const res = await request({ search: "Ada", year: "2", sort: "-year" });
-  assert.equal(res.body.data.length, 10);
-  assert.equal(calls.skip, 0);
-  assert.equal(calls.limit, 10);
+  assert.equal(res.body.data.length, 125);
+  assert.equal(calls.skip, undefined);
+  assert.equal(calls.limit, undefined);
   assert.deepEqual(calls.sort, { year: -1 });
   assert.equal(calls.findFilter.year, 2);
   assert.ok(calls.findFilter.$or);
   assert.deepEqual(calls.findFilter, calls.countFilter);
-  assert.equal(res.body.pagination.totalPages, 13);
+  assert.equal(res.body.pagination.totalPages, 1);
 });
 
 test("accepts limits above fifty", async t => {

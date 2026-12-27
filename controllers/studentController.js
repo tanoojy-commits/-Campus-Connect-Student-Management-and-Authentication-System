@@ -417,8 +417,9 @@ const getAllStudents = async (req, res, next) => {
       sortOption = { [fieldName]: isDescending ? -1 : 1 };
     }
 
-    // Return every matching record when pagination is disabled.
-    const all = req.query.all === "true";
+    // Return all matches by default. Explicit page or limit enables pagination.
+    const all = req.query.all === "true" ||
+      (req.query.page === undefined && req.query.limit === undefined);
     const page =
       !all && req.query.page !== undefined && req.query.page !== ""
         ? Number(req.query.page)

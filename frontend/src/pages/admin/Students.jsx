@@ -6,8 +6,6 @@ import {
   Eye,
   Edit3,
   Trash2,
-  ChevronLeft,
-  ChevronRight,
   AlertCircle,
   CheckCircle2,
   RotateCcw,
@@ -35,9 +33,6 @@ const Students = () => {
     currentPage: 1,
     totalPages: 0,
     totalRecords: 0,
-    limit: 10,
-    hasNextPage: false,
-    hasPreviousPage: false,
   });
 
   // Query state
@@ -48,8 +43,6 @@ const Students = () => {
   const [department, setDepartment] = useState(initialDepartment);
   const [year, setYear] = useState("");
   const [sort, setSort] = useState("-createdAt");
-  const [page, setPage] = useState(1);
-  const [limit, setLimit] = useState(10);
 
   // UI state
   const [loading, setLoading] = useState(true);
@@ -64,7 +57,6 @@ const Students = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       setSearch(searchInput.trim());
-      setPage(1);
     }, 300);
     return () => clearTimeout(timer);
   }, [searchInput]);
@@ -72,7 +64,6 @@ const Students = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       setDepartment(departmentInput.trim());
-      setPage(1);
     }, 300);
     return () => clearTimeout(timer);
   }, [departmentInput]);
@@ -81,7 +72,7 @@ const Students = () => {
     setLoading(true);
     setError("");
     try {
-      const params = { role: "student", page, limit, sort };
+      const params = { role: "student", all: true, sort };
       if (search) params.search = search;
       if (department) params.department = department;
       if (year) params.year = year;
@@ -98,7 +89,7 @@ const Students = () => {
 
   useEffect(() => {
     fetchStudents();
-  }, [search, department, year, sort, page, limit]);
+  }, [search, department, year, sort]);
 
   const handleReset = () => {
     setSearchInput("");
@@ -107,8 +98,6 @@ const Students = () => {
     setDepartment("");
     setYear("");
     setSort("-createdAt");
-    setLimit(10);
-    setPage(1);
   };
 
   const handleConfirmDelete = async () => {
@@ -123,12 +112,7 @@ const Students = () => {
       setDeleteTarget(null);
       setFeedback(`Student "${deletedName}" was deleted successfully.`);
 
-      // If deleting the last item on a later page, step back one page
-      if (students.length === 1 && page > 1) {
-        setPage((prev) => prev - 1);
-      } else {
-        await fetchStudents();
-      }
+      await fetchStudents();
     } catch (err) {
       setDeleteTarget(null);
       setError(err.userMessage || "Failed to delete student record.");
@@ -146,7 +130,7 @@ const Students = () => {
             Student Management
           </h2>
           <p className="text-sm text-slate-500">
-            Search, filter, sort, paginate, and manage real student records.
+            Search, filter, sort, and manage student records.
           </p>
         </div>
 
@@ -214,7 +198,6 @@ const Students = () => {
               value={year}
               onChange={(e) => {
                 setYear(e.target.value);
-                setPage(1);
               }}
               className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
             >
@@ -234,7 +217,6 @@ const Students = () => {
               value={sort}
               onChange={(e) => {
                 setSort(e.target.value);
-                setPage(1);
               }}
               className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
             >
@@ -250,20 +232,6 @@ const Students = () => {
           </div>
 
           <div className="flex items-end gap-2">
-            <select
-              value={limit}
-              onChange={(e) => {
-                setLimit(Number(e.target.value));
-                setPage(1);
-              }}
-              aria-label="Records per page"
-              className="w-20 rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
-            >
-              <option value={5}>5</option>
-              <option value={10}>10</option>
-              <option value={20}>20</option>
-              <option value={50}>50</option>
-            </select>
             <button
               type="button"
               onClick={handleReset}
@@ -368,7 +336,7 @@ const Students = () => {
           </div>
         )}
 
-        {/* Pagination Footer */}
+        {/* Record count */}
         <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-5 py-3.5 text-sm sm:flex-row">
           <p className="text-slate-600">
             {pagination.totalRecords === 0
@@ -376,31 +344,6 @@ const Students = () => {
               : `Showing ${students.length} of ${pagination.totalRecords} records`}
           </p>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setPage((p) => Math.max(1, p - 1))}
-              disabled={!pagination.hasPreviousPage || loading}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-50"
-            >
-              <ChevronLeft className="h-4 w-4" />
-              <span>Previous</span>
-            </button>
-
-            <span className="px-2 text-xs font-semibold text-slate-700">
-              Page {pagination.currentPage} of {pagination.totalPages}
-            </span>
-
-            <button
-              type="button"
-              onClick={() => setPage((p) => p + 1)}
-              disabled={!pagination.hasNextPage || loading}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-50"
-            >
-              <span>Next</span>
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
         </div>
       </div>
 
