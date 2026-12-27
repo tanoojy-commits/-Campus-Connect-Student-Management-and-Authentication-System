@@ -14,7 +14,10 @@ async function listActivityLogs(req, res, next) {
     for (const [key, value] of [["action", action], ["module", moduleName]]) {
       if (value !== undefined) {
         if (typeof value !== "string" || !value.trim() || value.length > 60) return res.status(400).json({ success: false, message: "Invalid filter." });
-        filter[key] = value.trim();
+        const normalized = value.trim();
+        filter[key] = key === "module" && normalized.toLowerCase() === "timetable"
+          ? { $in: ["Timetable", "timetable"] }
+          : normalized;
       }
     }
     if (student !== undefined) {

@@ -35,8 +35,8 @@ const Sidebar = ({ open, onClose }) => {
         { to: "/student/dashboard", label: "Dashboard", icon: LayoutDashboard },
         { to: "/student/profile", label: "My Profile", icon: UserCircle, end: true },
         { to: "/student/attendance", label: "My Attendance", icon: ClipboardCheck },
-        { to: "/student/announcements", label: "Announcements", icon: Megaphone },
         { to: "/student/leaves", label: "Leave Requests", icon: CalendarDays },
+        { to: "/student/announcements", label: "Announcements", icon: Megaphone },
         { to: "/student/timetable", label: "My Timetable", icon: CalendarClock },
       ];
 

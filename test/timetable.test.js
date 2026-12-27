@@ -46,7 +46,7 @@ test("create, update and delete record individual activity entries with syntheti
   assert.equal(row.roomNumber, "R102");
   res = response(); await controller.deleteTimetable(req, res, next);
   assert.deepEqual(logs.map(log => log.action), ["create", "update", "delete"]);
-  assert.ok(logs.every(log => log.module === "timetable"));
+  assert.ok(logs.every(log => log.module === "Timetable"));
   assert.equal(logs[1].previousValue.roomNumber, "R101");
   assert.equal(logs[1].newValue.roomNumber, "R102");
 });

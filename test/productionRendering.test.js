@@ -40,7 +40,7 @@ after(async () => {
   if (server) await new Promise((resolve) => server.close(resolve));
 });
 
-async function render(route, fixtureRole, expected) {
+async function render(route, fixtureRole, expected, checks = {}) {
   role = fixtureRole;
   const errors = [];
   const console = new VirtualConsole();
@@ -55,6 +55,11 @@ async function render(route, fixtureRole, expected) {
       await new Promise((resolve) => setTimeout(resolve, 30));
     }
     assert.ok(dom.window.document.body.textContent.includes(expected), `Expected ${expected} at ${route}`);
+    for (const href of checks.links || []) {
+      assert.ok(dom.window.document.querySelector(`a[href="${href}"]`), `Missing link ${href} at ${route}`);
+    }
+    if (checks.noAssessments) assert.doesNotMatch(dom.window.document.body.textContent, /assessments/i);
+    if (checks.pathname) assert.equal(dom.window.location.pathname, checks.pathname);
     assert.deepEqual(errors, []);
   } finally {
     dom.window.close();
@@ -66,6 +71,14 @@ test("production student login renders", () => render("/login", null, "Student P
 test("production admin login renders", () => render("/admin/login", null, "Administrator Portal"));
 test("production student dashboard renders with a synthetic profile", () => render("/student/dashboard", "student", "Welcome, Example User"));
 test("production admin dashboard renders with synthetic data", () => render("/admin/dashboard", "admin", "Administration dashboard"));
+test("admin and student navigation show timetable without assessments", async () => {
+  await render("/admin/dashboard", "admin", "Administration dashboard", { links: ["/admin/timetable"], noAssessments: true });
+  await render("/student/dashboard", "student", "Welcome, Example User", { links: ["/student/timetable"], noAssessments: true });
+});
+test("old assessment pages redirect to the homepage", async () => {
+  await render("/admin/assessments", null, "CampusConnect", { pathname: "/" });
+  await render("/student/assessments", null, "CampusConnect", { pathname: "/" });
+});
 test("production activity logs render", () => render("/admin/activity-logs", "admin", "Read-only history"));
 test("production timetable pages render", async () => {
   await render("/admin/timetable", "admin", "Timetable management");

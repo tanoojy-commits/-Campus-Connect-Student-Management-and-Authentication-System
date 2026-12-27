@@ -54,7 +54,7 @@ test("timetable persistence and activity records in a temporary database", {
     res = response();
     await controller.deleteTimetable({ user, params: { id } }, res, next);
     assert.equal(await Timetable.countDocuments({}), 0);
-    const logs = await ActivityLog.find({ module: "timetable", targetId: id }).sort({ createdAt: 1, _id: 1 });
+    const logs = await ActivityLog.find({ module: "Timetable", targetId: id }).sort({ createdAt: 1, _id: 1 });
     assert.deepEqual(logs.map(log => log.action), ["create", "update", "delete"]);
     assert.equal(logs[1].previousValue.roomNumber, "R101");
     assert.equal(logs[1].newValue.roomNumber, "R102");

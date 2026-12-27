@@ -47,7 +47,7 @@ async function createTimetable(req, res, next) {
     if (error) return bad(res, error);
     if (await overlaps(values)) return conflict(res);
     const data = await Timetable.create({ ...values, createdBy: req.user.id });
-    const result = await recordActivity(req, { action: "create", module: "timetable", targetId: data._id,
+    const result = await recordActivity(req, { action: "create", module: "Timetable", targetId: data._id,
       current: data, description: "Timetable class added." });
     return res.status(201).json({ success: true, data, ...result });
   } catch (error) {
@@ -96,7 +96,7 @@ async function updateTimetable(req, res, next) {
     const previous = data.toObject();
     data.set(values);
     await data.save();
-    const result = await recordActivity(req, { action: "update", module: "timetable", targetId: data._id,
+    const result = await recordActivity(req, { action: "update", module: "Timetable", targetId: data._id,
       previous, current: data, description: "Timetable class updated." });
     return res.json({ success: true, data, ...result });
   } catch (error) {
@@ -110,7 +110,7 @@ async function deleteTimetable(req, res, next) {
     if (!isValidObjectId(req.params.id)) return bad(res, "Invalid timetable ID.");
     const data = await Timetable.findByIdAndDelete(req.params.id);
     if (!data) return missing(res);
-    const result = await recordActivity(req, { action: "delete", module: "timetable", targetId: data._id,
+    const result = await recordActivity(req, { action: "delete", module: "Timetable", targetId: data._id,
       previous: data, description: "Timetable class deleted." });
     return res.json({ success: true, ...result });
   } catch (error) { return next(error); }

@@ -6,7 +6,7 @@ const fields = {
   attendance: ["studentId", "date", "status"],
   leaves: ["studentId", "leaveType", "fromDate", "toDate", "status", "adminRemarks"],
   announcements: ["title", "description"],
-  timetable: ["department", "year", "day", "subject", "facultyName", "startTime", "endTime", "roomNumber"],
+  Timetable: ["department", "year", "day", "subject", "facultyName", "startTime", "endTime", "roomNumber"],
 };
 
 function snapshot(moduleName, document) {
