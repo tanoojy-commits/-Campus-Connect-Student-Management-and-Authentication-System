@@ -20,7 +20,6 @@ export default function PublicLayout({ children }) {
       <footer className="border-t border-[#E2E8F0] bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 px-5 py-5 text-sm text-[#64748B]">
           <span>CampusConnect · Student Management System</span>
-          <Link to="/admin/login" className="font-medium text-[#2563EB]">Administrator login</Link>
         </div>
       </footer>
     </div>

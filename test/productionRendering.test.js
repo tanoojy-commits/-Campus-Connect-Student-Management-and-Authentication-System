@@ -59,6 +59,15 @@ async function render(route, fixtureRole, expected, checks = {}) {
       assert.ok(dom.window.document.querySelector(`a[href="${href}"]`), `Missing link ${href} at ${route}`);
     }
     if (checks.noAssessments) assert.doesNotMatch(dom.window.document.body.textContent, /assessments/i);
+    if (checks.unifiedLogin) {
+      assert.equal(dom.window.document.querySelector('a[href="/admin/login"]'), null);
+      assert.doesNotMatch(dom.window.document.body.textContent, /administrator login|administrator portal|student portal/i);
+      if (route === "/login" || route === "/admin/login") {
+        assert.ok(dom.window.document.querySelector('input[type="email"]'));
+        assert.ok(dom.window.document.querySelector('input[type="password"]'));
+        assert.equal(dom.window.document.querySelector("select"), null);
+      }
+    }
     if (checks.pathname) assert.equal(dom.window.location.pathname, checks.pathname);
     assert.deepEqual(errors, []);
   } finally {
@@ -66,9 +75,9 @@ async function render(route, fixtureRole, expected, checks = {}) {
   }
 }
 
-test("production homepage renders", () => render("/", null, "CampusConnect"));
-test("production student login renders", () => render("/login", null, "Student Portal"));
-test("production admin login renders", () => render("/admin/login", null, "Administrator Portal"));
+test("production homepage offers common login and registration", () => render("/", null, "CampusConnect", { links: ["/login", "/register"], unifiedLogin: true }));
+test("production common login renders", () => render("/login", null, "Sign in to your CampusConnect account.", { unifiedLogin: true }));
+test("old admin login redirects to common login", () => render("/admin/login", null, "Sign in to your CampusConnect account.", { pathname: "/login", unifiedLogin: true }));
 test("production student dashboard renders with a synthetic profile", () => render("/student/dashboard", "student", "Welcome, Example User"));
 test("production admin dashboard renders with synthetic data", () => render("/admin/dashboard", "admin", "Administration dashboard"));
 test("admin and student navigation show timetable without assessments", async () => {

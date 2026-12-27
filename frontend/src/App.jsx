@@ -56,7 +56,7 @@ const App = () => {
           {/* Public routes */}
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/admin/login" element={<Login />} />
+          <Route path="/admin/login" element={<Navigate to="/login" replace />} />
           <Route path="/register" element={<Register />} />
           <Route path="/admin/activity-logs" element={<ProtectedRoute allowedRoles={["admin"]}><DashboardLayout title="Activity Logs"><ActivityLogs /></DashboardLayout></ProtectedRoute>} />
           <Route path="/admin/timetable" element={<ProtectedRoute allowedRoles={["admin"]}><DashboardLayout title="Timetable"><Timetable admin /></DashboardLayout></ProtectedRoute>} />

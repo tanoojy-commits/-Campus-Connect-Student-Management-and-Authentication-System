@@ -59,10 +59,10 @@ const Login = () => {
         <div className="rounded-lg border border-slate-200 bg-white p-8 shadow-sm">
           <div className="mb-6 text-center">
             <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-              {location.pathname === "/admin/login" ? "Administrator Portal" : "Student Portal"}
+              Login
             </h1>
             <p className="mt-1.5 text-sm text-slate-500">
-              {location.pathname === "/admin/login" ? "Sign in to the administrator workspace." : "Sign in to view your student profile."}
+              Sign in to your CampusConnect account.
             </p>
           </div>
 
@@ -135,7 +135,7 @@ const Login = () => {
             </button>
           </form>
 
-          {location.pathname !== "/admin/login" && <p className="mt-6 text-center text-sm text-slate-600">
+          <p className="mt-6 text-center text-sm text-slate-600">
             New student?{" "}
             <Link
               to="/register"
@@ -143,7 +143,7 @@ const Login = () => {
             >
               Create an account
             </Link>
-          </p>}
+          </p>
         </div>
 
         <p className="mt-4 text-center text-xs text-slate-500">
