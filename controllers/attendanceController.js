@@ -116,8 +116,9 @@ const mySummary = async (req, res, next) => {
 
 const studentAttendance = async (req, res, next) => {
   try {
-    if (!isValidObjectId(req.params.id)) return bad(res, "Invalid student ID.");
-    const student = await Student.findOne({ _id: req.params.id, role: "student" }).select("name studentId");
+    const id = req.params.id;
+    const identifier = isValidObjectId(id) ? { _id: id } : { studentId: String(id).trim() };
+    const student = await Student.findOne({ ...identifier, role: "student" }).select("name studentId");
     if (!student) return res.status(404).json({ success: false, message: "Student not found." });
     const data = await Attendance.find({ studentId: student._id }).sort({ date: -1 });
     return res.json({ success: true, data, student, summary: summary(data) });
